@@ -725,6 +725,47 @@ textarea.lab-in{width:100%;box-sizing:border-box;resize:vertical;min-height:84px
 @keyframes labrise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx,0),-62vh) scale(1.3);opacity:0}}
 @media(prefers-reduced-motion:reduce){.lab-hero .big,.gh-prism::before,.acc-spark,.lab-timer.low{animation:none}}
 </style>
+<style id="v12">
+/* ===== v12: performance (same look, cheaper to paint) ===== */
+.aurora{filter:none!important}
+.aurora i{background:radial-gradient(circle,var(--c,#6D3FE0) 0%,transparent 66%)!important;will-change:transform}
+.aurora i:nth-child(1){--c:#6D3FE0;width:620px;height:620px;top:-4%;left:-2%}
+.aurora i:nth-child(2){--c:#3B2C7A;width:520px;height:520px;bottom:-6%;right:-4%}
+.aurora i:nth-child(3){--c:#2A1E52;width:420px;height:420px;top:38%;left:46%}
+#app:not(.m-lite):not(.m-off)::before{will-change:transform}
+.feed>.post{content-visibility:auto;contain-intrinsic-size:auto 320px}
+#view.settle .feed>.post:nth-child(n+7){animation:none}
+.post-head .avatar,.side .avatar{animation:none!important;overflow:visible;position:relative}
+.post-head .avatar>*,.side .avatar>*{clip-path:circle(50%)}
+.post-head .avatar::after,.side .avatar::after{content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px rgba(34,211,238,.75),0 0 18px rgba(139,92,246,.4);opacity:0;animation:ringfade 4s ease-in-out infinite}
+@keyframes ringfade{50%{opacity:1}}
+[data-v="0"],[data-v="0"]::before,[data-v="0"]::after{animation-play-state:paused!important}
+/* ===== staff badges ===== */
+.sb{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 8px 1px 6px;border-radius:99px;font:700 9.5px/16px var(--font);vertical-align:middle;letter-spacing:.03em;white-space:nowrap}
+.sb-owner{background:linear-gradient(135deg,#FDE68A,#F59E0B 55%,#F472B6);color:#3B1D00;box-shadow:0 0 12px -2px rgba(251,191,36,.75)}
+.sb-mod{background:rgba(34,211,238,.13);color:#67E8F9;border:1px solid rgba(34,211,238,.45)}
+/* ===== announcements ===== */
+:root{--ak-info:#60A5FA;--ak-warning:#FBBF24;--ak-alarm:#F87171;--ak-success:#34D399;--ak-event:#A78BFA;--ak-maintenance:#FB923C;--ak-celebration:#F472B6}
+.ann{position:relative;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;padding:13px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--kc) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--kc) 16%,var(--surface)),var(--surface));overflow:hidden;transition:opacity .18s,transform .18s}
+.ann::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc)}
+.ann-i{flex:none;font-size:23px;line-height:1.1}
+.ann-b{min-width:0;flex:1}.ann-b b{display:block;font-size:13.5px;color:var(--text)}.ann-b p{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:break-word}
+.ann-x{flex:none;background:none;border:0;color:var(--muted2);font-size:14px;cursor:pointer;padding:2px 4px}
+.ann-info{--kc:var(--ak-info)}.ann-warning{--kc:var(--ak-warning)}.ann-alarm{--kc:var(--ak-alarm)}.ann-success{--kc:var(--ak-success)}.ann-event{--kc:var(--ak-event)}.ann-maintenance{--kc:var(--ak-maintenance)}.ann-celebration{--kc:var(--ak-celebration)}
+.ann-alarm::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px var(--kc),0 0 26px 2px color-mix(in srgb,var(--kc) 55%,transparent);opacity:0;animation:annpulse 1.2s ease-in-out infinite}
+.ann-alarm .ann-i{animation:annshake 1.2s ease-in-out infinite}
+@keyframes annpulse{50%{opacity:1}}@keyframes annshake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg)}85%{transform:rotate(14deg)}95%{transform:rotate(-8deg)}}
+.ann-warning{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--kc) 12%,var(--surface)) 0 14px,color-mix(in srgb,var(--kc) 6%,var(--surface)) 14px 28px)}
+.ann-maintenance{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--kc) 14%,var(--surface)) 0 10px,var(--surface) 10px 20px)}
+.ann-celebration::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-120%);animation:btnshine 4s ease-in-out infinite}
+.ann-success .ann-i,.ann-event .ann-i,.ann-celebration .ann-i{animation:labfloat 3s ease-in-out infinite}
+.mp-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+.mp-kind{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--surface2,#1D1D2E);border:1px solid var(--line2,#2A2A40);color:var(--text);cursor:pointer}
+.mp-kind span{font-size:19px}.mp-kind small{font-size:9.5px;color:var(--muted)}
+.mp-kind.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 18%,var(--surface2,#1D1D2E))}
+#mpBody textarea.mp-in{width:100%;margin-top:7px;resize:vertical;font:inherit}
+@media(prefers-reduced-motion:reduce){.ann-alarm::after,.ann-alarm .ann-i,.ann-celebration::after,.ann .ann-i{animation:none}}
+</style>
 
 <script id="whisper-js">
 function bootWhisper(){
@@ -929,13 +970,12 @@ function renderInvite(){
     +'<div class="logo-mark">'+ghostSVG('whisper',44)+'</div>'
     +'<div class="wordmark grad-text">WHISPER</div>'
     +'<p class="tagline">Speak freely. Stay pseudonymous.</p>'
-    +'<p class="tiny muted" style="margin-top:6px">Invitation only · 18+ · One public ghost identity</p>'
+    +'<p class="tiny muted" style="margin-top:6px">Invitation only · One public ghost identity</p>'
     +'<div class="gate-form">'
      +'<input class="code-input" id="code" placeholder="WHISPER-XXXX-XXX" autocomplete="off" spellcheck="false" maxlength="24">'
      +'<button class="btn btn-p" id="enter" style="padding:13px">Continue with invitation '+ic('arrow')+'</button>'
      +'<div id="gateMsg">'+(gateMsg?'<div class="msg '+gateMsg.kind+'">'+ic(gateMsg.kind==='ok'?'check':'flag')+'<span>'+esc(gateMsg.text)+'</span></div>':'')+'</div>'
     +'</div>'
-    +'<p class="note" style="margin-top:12px;text-align:center">Adults only (18+) · no sexual content. Invitation access will open when secure account services are connected.</p>'
    +'</div>'
    +'<p class="gate-foot">An invitation-only social space. Your chosen ghost name is the identity other members will see.</p>'
    +'<p class="gate-foot">'+LEGALLINKS+'</p>'
@@ -1044,14 +1084,16 @@ function setupNavAutoHide(){
   if(navScrollBound)return;
   navScrollBound=true;
   navLastY=window.scrollY||0;
+  let navRaf=0;
   window.addEventListener('scroll',()=>{
-    if(window.innerWidth>820)return;
+    if(navRaf||window.innerWidth>820)return;
+    navRaf=requestAnimationFrame(()=>{navRaf=0;
     const y=window.scrollY||0, nav=document.querySelector('#app .bottomnav');
     if(!nav)return;
     const delta=y-navLastY;
     if(y<40||delta < -5)nav.classList.remove('nav-hidden');
     else if(delta>5)nav.classList.add('nav-hidden');
-    navLastY=y;
+    navLastY=y});
   },{passive:true});
 }
 function keepDraft(){const t=$('#cBody');if(t)draft.body=t.value;const c=$('#confBody');if(c)draft.conf=c.value}
@@ -1087,7 +1129,7 @@ function pollHTML(p){
 function cmtHTML(p,c){
   const u=p.type==='confession'?ANON:user(c.authorId);
   return '<div class="cmt" data-cmt="'+c.id+'"><span style="margin-top:2px">'+av(u,26)+'</span><div class="cmt-bub">'
-   +'<b>'+esc(u.username)+'</b><p>'+(c.removed?'<i class="muted">Removed by moderation</i>':esc(c.body))+'</p>'
+   +'<b>'+esc(u.username)+sbadge(u.id)+'</b><p>'+(c.removed?'<i class="muted">Removed by moderation</i>':esc(c.body))+'</p>'
    +'<div class="cacts">'
    +'<button data-act="reply" data-id="'+p.id+'" data-c="'+c.id+'">reply</button>'
    +'<button data-act="creport" data-id="'+p.id+'" data-c="'+c.id+'">report</button></div></div></div>'
@@ -1102,7 +1144,7 @@ function postHTML(p){
   const mine=!!p.mine||p.authorId===DB.me.id;
   const TYPE={text:'',confession:'Confession',question:'Question',image:'',poll:'Poll',discussion:'Discussion'};
   return '<article class="post'+(p.removed?' is-removed':'')+(p.type==='confession'?' conf':'')+'" data-post="'+p.id+'">'
-   +'<div class="post-head">'+av(u,36)+'<div class="post-who"><b>'+esc(u.username)+' '+(mine?'<span class="badge badge-t">you</span>':'')+(u.suspended?'<span class="badge badge-bad">suspended</span>':'')+'</b>'
+   +'<div class="post-head">'+av(u,36)+'<div class="post-who"><b>'+esc(u.username)+sbadge(u.id)+' '+(mine?'<span class="badge badge-t">you</span>':'')+(u.suspended?'<span class="badge badge-bad">suspended</span>':'')+'</b>'
    +'<div class="meta">'+(TYPE[p.type]?'<span class="badge badge-t">'+TYPE[p.type]+'</span>':'')+(p.category?'<span class="comm-tag">'+esc(p.category)+'</span>':'')+(comm?'<button class="comm-tag" data-act="opencomm" data-id="'+comm.id+'">'+ic('users')+' '+esc(comm.name)+'</button>':'')+'<span>'+ago(p.createdAt)+'</span></div></div>'
    +'<button class="btn-ghost" data-act="postmenu" data-id="'+p.id+'" aria-label="More options">'+ic('more')+'</button></div>'
    +(p.title?'<h3 class="post-title">'+esc(p.title)+'</h3>':'')
@@ -1158,7 +1200,7 @@ function vMember(){
   const u=DB.users.find(x=>x.id===route.param&&x.id!==DB.me.id);
   if(!u||u.discoverable===false)return '<div class="empty">This profile is unavailable.</div>';
   const posts=DB.posts.filter(p=>p.authorId===u.id&&!p.removed).slice(0,10);
-  return '<div class="card"><div class="row" style="gap:12px">'+av(u,62)+'<div style="flex:1"><h2>'+esc(u.username)+'</h2><p class="tiny muted">'+esc(u.bio||'A member of WHISPER.')+'</p></div></div><div class="row" style="margin-top:12px;gap:8px"><button class="btn btn-p btn-sm" data-act="sendreq" data-id="'+u.id+'">Send message request</button><button class="btn btn-g btn-sm" data-go="explore">Back to Explore</button></div></div><div class="sec-title" style="margin-top:15px">Public whispers</div><div class="feed">'+(posts.length?posts.map(postHTML).join(''):'<div class="empty">No public posts yet.</div>')+'</div>';
+  return '<div class="card"><div class="row" style="gap:12px">'+av(u,62)+'<div style="flex:1"><h2>'+esc(u.username)+sbadge(u.id)+'</h2><p class="tiny muted">'+esc(u.bio||'A member of WHISPER.')+'</p></div></div><div class="row" style="margin-top:12px;gap:8px"><button class="btn btn-p btn-sm" data-act="sendreq" data-id="'+u.id+'">Send message request</button><button class="btn btn-g btn-sm" data-go="explore">Back to Explore</button></div></div><div class="sec-title" style="margin-top:15px">Public whispers</div><div class="feed">'+(posts.length?posts.map(postHTML).join(''):'<div class="empty">No public posts yet.</div>')+'</div>';
 }
 function vConfessions(){if(A().flags.conf===false)return '<div class="empty"><p>Confessions are switched off.</p></div>';
   const cats=['All','Love','Friendship','Academic life','Life','Funny','Personal stories','Opinions'];
@@ -1219,7 +1261,7 @@ function vMessages(){if(A().flags.dms===false)return '<div class="empty"><p>Mess
   const sel=route.param?DB.convos.find(c=>c.id===route.param):null;
   const row=c=>{const u=user(c.userId),last=c.messages[c.messages.length-1];
     return '<button class="conv'+(sel&&sel.id===c.id?' on':'')+(msgFocus===c.id?' hl':'')+'" data-act="openconv" data-id="'+c.id+'">'+av(u,34)
-     +'<span style="min-width:0;flex:1"><b class="tiny">'+esc(u.username)+(c.blocked?' <span class="badge badge-bad">blocked</span>':'')+(c.request&&!c.fromMe?' <span class="badge" style="background:rgba(139,92,246,.2);color:var(--primary2);padding:1px 6px;margin-left:4px">request</span>':'')+'</b><div class="prev">'+(last?(last.from==='me'?'You: ':'')+esc(last.body):(c.request?(c.fromMe?'request sent':'wants to message you'):'no messages'))+'</div></span>'+labRowExtra(c)+'</button>'};
+     +'<span style="min-width:0;flex:1"><b class="tiny">'+esc(u.username)+sbadge(u.id)+(c.blocked?' <span class="badge badge-bad">blocked</span>':'')+(c.request&&!c.fromMe?' <span class="badge" style="background:rgba(139,92,246,.2);color:var(--primary2);padding:1px 6px;margin-left:4px">request</span>':'')+'</b><div class="prev">'+(last?(last.from==='me'?'You: ':'')+esc(last.body):(c.request?(c.fromMe?'request sent':'wants to message you'):'no messages'))+'</div></span>'+labRowExtra(c)+'</button>'};
   return '<div class="msgs"><div class="conv-list">'
    +(incoming.length?'<div class="sec-title" style="padding:10px 12px 4px;margin:0">Message requests · '+incoming.length+'</div>'+incoming.map(row).join(''):'')
    +'<div class="sec-title" style="padding:10px 12px 4px;margin:0">Conversations</div>'
@@ -1234,7 +1276,7 @@ function chatHTML(c){
     :'<div class="mod-note">'+ic('mail')+'<span>Message request — accept to start chatting, or decline.</span></div><div class="row" style="gap:7px"><button class="btn btn-p btn-sm" data-act="accept" data-id="'+c.id+'">Accept</button><button class="btn btn-g btn-sm" data-act="decline" data-id="'+c.id+'">Decline</button></div>') : '';
   const messageList=c.messages.map(labBub).join('')+'<div class="bub them typ" id="typB" style="display:none"><i></i><i></i><i></i></div>';
   const composer=(c.request?'':'<div class="chat-foot"><input id="msgIn" placeholder="'+(c.blocked?'Blocked — unblock to send':'Write a message…')+'" '+(c.blocked?'disabled':'')+'><button class="btn btn-p btn-sm" data-act="send" data-id="'+c.id+'">'+ic('send')+'</button></div>');
-  return '<div class="chat-head"><button class="btn-ghost chat-back" data-act="convback" aria-label="Back to conversations">\u2039 Back</button>'+av(u,32)+'<div style="flex:1"><b class="tiny">'+esc(u.username)+'</b><div class="tiny muted" id="chatSub">'+(c.request?(c.fromMe?'request sent':'message request'):labSubText(c))+'</div></div>'
+  return '<div class="chat-head"><button class="btn-ghost chat-back" data-act="convback" aria-label="Back to conversations">\u2039 Back</button>'+av(u,32)+'<div style="flex:1"><b class="tiny">'+esc(u.username)+sbadge(u.id)+'</b><div class="tiny muted" id="chatSub">'+(c.request?(c.fromMe?'request sent':'message request'):labSubText(c))+'</div></div>'
    +'<button class="btn-ghost" data-act="block" data-id="'+c.id+'" title="Block">'+ic('block')+'</button>'
    +'<button class="btn-ghost" data-act="reportconv" data-id="'+c.id+'" title="Report">'+ic('flag')+'</button></div>'
    +'<div class="chat-body" id="chatBody">'+requestNotice+messageList+'</div>'+composer;
@@ -1256,7 +1298,7 @@ function vProfile(){
   const saved=DB.posts.filter(p=>p.saves.includes(DB.me.id));
   const list=DB.ui.profTab==='saved'?saved:mine;
   return '<div class="prof-head"><div class="prof-cover"></div><div class="prof-body">'
-   +av(u,72)+'<div class="spread" style="margin-top:8px"><div><h2 style="font-size:18px">'+esc(u.username)+'</h2><p class="tiny muted">'+esc(u.bio||'No bio yet.')+'</p></div>'
+   +av(u,72)+'<div class="spread" style="margin-top:8px"><div><h2 style="font-size:18px">'+esc(u.username)+sbadge(u.id)+'</h2><p class="tiny muted">'+esc(u.bio||'No bio yet.')+'</p></div>'
    +'<button class="btn btn-g btn-sm" data-act="editprof">Edit ghost</button></div>'
    +'<div class="stats"><span><b>'+mine.length+'</b> posts</span><span><b>'+DB.posts.filter(p=>p.likes.includes(DB.me.id)).length+'</b> reactions given</span><span><b>'+DB.communities.filter(c=>c.joined).length+'</b> communities</span></div>'
    +'<p class="tiny muted" style="margin-top:10px">Member since '+new Date(u.joined).toLocaleDateString(undefined,{month:'long',year:'numeric'})+' · public profile uses your ghost identity</p>'
@@ -1833,7 +1875,6 @@ EX.brand=()=>bx('Branding','<input id="bnm" value="'+esc(A().brand.name||'WHISPE
 EX.sec=()=>bx('Admin security','<input id="np" placeholder="New passphrase (4+ chars)">'+xb('np','','Change','btn-p')+'<select id="lk" style="margin-top:10px"><option value="0">Auto-lock: off</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option></select>'+xb('lk','','Save timer')+xb('lock','','Lock now','btn-danger'));
 EX.srch=()=>bx('Global search','<input id="xq" placeholder="user, post, invite, report…"><div id="xr" style="margin-top:8px"></div>');
 function applyBrand(){const b=A().brand;if(b.color)app().style.setProperty('--primary',b.color);if(b.name)document.title=b.name}
-function bannerHTML(){const b=A().banner;return b.on&&b.text&&(!b.from||Date.now()>=new Date(b.from))?'<div class="card" style="margin-bottom:12px;border-color:var(--primary)">'+ic('flag','emo')+' '+esc(b.text)+'</div>':''}
 let lastAct=Date.now(),tapN=0,tapT=0;
 app().addEventListener('click',e=>{lastAct=Date.now();
  if(e.target.closest('[data-secret]')){return}
@@ -1921,7 +1962,7 @@ const WORDS='amber arrow autumn beacon birch cinder cobalt comet coral crystal d
 const mkPhrase=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>WORDS[x%64]).join(' ')};
 const say=(k,t)=>{const m=$('#gateMsg');if(m)m.innerHTML=t?'<div class="msg '+k+'">'+ic(k==='ok'?'check':'flag')+'<span>'+esc(t)+'</span></div>':''};
 function renderGate(){renderLogin()}
-function gateShell(tag,body){paint('<div class="gate"><div class="aurora"><i></i><i></i><i></i></div><div><div class="gate-card"><div class="logo-mark">'+ghostSVG('whisper',44)+'</div><div class="wordmark grad-text">WHISPER</div><p class="tagline">'+tag+'</p><div class="gate-form">'+body+'<div id="gateMsg"></div></div><p class="note" style="margin-top:12px;text-align:center">Adults only (18+) · no sexual content.</p></div><p class="gate-foot">'+LEGALLINKS+'</p></div></div>')}
+function gateShell(tag,body){paint('<div class="gate"><div class="aurora"><i></i><i></i><i></i></div><div><div class="gate-card"><div class="logo-mark">'+ghostSVG('whisper',44)+'</div><div class="wordmark grad-text">WHISPER</div><p class="tagline">'+tag+'</p><div class="gate-form">'+body+'<div id="gateMsg"></div></div></div><p class="gate-foot">'+LEGALLINKS+'</p></div></div>')}
 function renderLogin(){
   gateShell('Welcome back, ghost.','<input id="lU" placeholder="Login username" autocomplete="username" maxlength="22"><input id="lP" type="password" placeholder="Password" autocomplete="current-password" maxlength="72"><button class="btn btn-p" id="lGo" style="padding:13px">Sign in '+ic('arrow')+'</button><button class="btn btn-ghost" id="lInv">I have an invitation</button><button class="btn btn-ghost" id="lRec">Forgot password? Use recovery phrase</button>');
   const go=async()=>{const u=$('#lU').value.trim(),pw=$('#lP').value;if(!u||!pw)return say('bad','Enter your username and password.');$('#lGo').disabled=true;const r=await signIn(u,pw);$('#lGo').disabled=false;if(r){say('bad',r);if(banCtx){const m=$('#gateMsg');if(m)m.insertAdjacentHTML('beforeend','<button class="btn btn-ghost btn-sm" id="apBtn" style="margin-top:8px">Appeal this decision</button>');$('#apBtn').onclick=()=>appealAsk(banCtx)}return}route={name:'home',param:null};render();window.scrollTo(0,0)};
@@ -2019,7 +2060,7 @@ async function syncRemoteData(){
       SB.from('conversations').select('id,status,user_a,user_b'),
       SB.from('messages').select('id,conv_id,sender_id,body,created_at,read_at').order('created_at',{ascending:false}).limit(600),
       SB.from('notifications').select('id,kind,text,read,created_at,ref_id').order('created_at',{ascending:false}).limit(60),
-      SB.from('announcements').select('id,body').eq('active',true).order('created_at',{ascending:false}).limit(1),
+      SB.from('announcements').select('id,body,kind,title,created_at').eq('active',true).order('created_at',{ascending:false}).limit(3),
       SB.from('user_status').select('banned,blacklisted,restrictions,reason').eq('user_id',me).maybeSingle()
     ]);
     for(const x of R)if(x.error)throw x.error;
@@ -2046,7 +2087,7 @@ async function syncRemoteData(){
       if(!us.error&&us.data){DB.me.privacy.requests=!!us.data.allow_requests;DB.me.privacy.dms=!!us.data.allow_dms;DB.ui.priv=Object.assign({},DB.ui.priv||{},{requests:DB.me.privacy.requests,dms:DB.me.privacy.dms})}
       else if(!us.error&&(DB.me.privacy.requests===false||DB.me.privacy.dms===false)){await SB.rpc('set_my_privacy',{p_allow_requests:DB.me.privacy.requests!==false,p_allow_dms:DB.me.privacy.dms!==false})}
     }catch(e){console.warn('WHISPER settings sync failed:',e)}
-    const a0=(an.data||[])[0];DB.adm.banner={on:!!a0,text:a0?a0.body:'',from:''};
+    const a0=(an.data||[])[0];DB.adm.banner={on:!!a0,text:a0?a0.body:'',from:''};DB.anns=(an.data||[]).map(x=>({id:x.id,body:x.body,kind:x.kind||'info',title:x.title||'',createdAt:x.created_at}));
     save();
   }catch(e){console.error('WHISPER sync failed:',e);toast('Could not sync: '+(e.message||'server error'),'bad')}
   finally{remoteSyncBusy=false;if(syncAgain){syncAgain=false;liveRefresh('posts')}}
@@ -2069,11 +2110,12 @@ async function syncChat(){
   finally{chatBusy=false}
 }
 let liveT=null,liveCh=null,liveKinds=new Set();
-function liveRefresh(kind){liveKinds.add(kind||'posts');clearTimeout(liveT);liveT=setTimeout(async()=>{if(!DB.me)return;const full=liveKinds.has('posts')||liveKinds.has('comments');liveKinds.clear();
-  if(full)await syncRemoteData();else await syncChat();
-  if(DB.me&&!document.querySelector('#app .ov')&&document.getElementById('view')&&route.name!=='admin')renderView()},full_delay())}
+function liveRefresh(kind){liveKinds.add(kind||'posts');clearTimeout(liveT);liveT=setTimeout(async()=>{if(!DB.me)return;const full=liveKinds.has('posts')||liveKinds.has('comments'),ann=liveKinds.has('announcements'),other=[...liveKinds].some(k=>k!=='announcements');liveKinds.clear();
+  if(ann)await loadAnns(true);
+  if(full)await syncRemoteData();else if(other||!ann)await syncChat();
+  labWhenIdle(()=>{if(DB.me&&!document.querySelector('#app .ov')&&document.getElementById('view')&&route.name!=='admin')renderView()})},full_delay())}
 function full_delay(){return liveKinds.has('posts')||liveKinds.has('comments')?350:250}
-function startLive(){if(liveCh)return;try{liveCh=SB.channel('whisper-live');['posts','comments','messages','conversations','notifications','communities','community_members','user_status'].forEach(t=>liveCh.on('postgres_changes',{event:'*',schema:'public',table:t},p=>{if(t==='messages'&&labOnMsg(p))return;liveRefresh(/^(posts|comments|communit|user_)/.test(t)?'posts':t)}));liveCh.subscribe()}catch(e){console.warn('realtime unavailable',e)}}
+function startLive(){if(liveCh)return;try{liveCh=SB.channel('whisper-live');['posts','comments','messages','conversations','notifications','communities','community_members','user_status','announcements'].forEach(t=>liveCh.on('postgres_changes',{event:'*',schema:'public',table:t},p=>{if(t==='messages'&&labOnMsg(p))return;liveRefresh(/^(posts|comments|communit|user_)/.test(t)?'posts':t)}));liveCh.subscribe()}catch(e){console.warn('realtime unavailable',e)}}
 function stopLive(){labStop();if(liveCh){try{SB.removeChannel(liveCh)}catch(e){}liveCh=null}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB.me)liveRefresh('posts')});
 async function serverCreatePost(o){
@@ -2125,13 +2167,13 @@ function showPhrase(ph,first){
   ov.querySelector('#phCopy').onclick=()=>copyText(ph,'Recovery phrase copied');
   ov.querySelector('#phDone').onclick=()=>ov.remove();
 }
-function accountCard(){const r=DB.me.role;return '<div class="card"><div class="sec-title">Account</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-g btn-sm" data-sb="name">Change login username</button><button class="btn btn-g btn-sm" data-sb="dname">Change anonymous name</button><button class="btn btn-g btn-sm" data-sb="pw">Change password</button><button class="btn btn-g btn-sm" data-sb="phrase">New recovery phrase</button>'+(r?'<button class="btn btn-p btn-sm" data-go="admin">'+(r==='owner'?'Owner':'Admin')+' panel</button>':'')+'<button class="btn btn-danger btn-sm" data-sb="out">Sign out</button></div></div>'}
+function accountCard(){const r=DB.me.role;return '<div class="card"><div class="sec-title">Account</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-g btn-sm" data-sb="name">Change login username</button><button class="btn btn-g btn-sm" data-sb="dname">Change anonymous name</button><button class="btn btn-g btn-sm" data-sb="pw">Change password</button><button class="btn btn-g btn-sm" data-sb="phrase">New recovery phrase</button>'+(r==='owner'?'<button class="btn btn-p btn-sm" data-go="admin">Owner panel</button>':r?'<span class="sb sb-mod" style="margin:0">\uD83D\uDEE1\uFE0F Moderator \u00B7 use the shield button</span>':'')+'<button class="btn btn-danger btn-sm" data-sb="out">Sign out</button></div></div>'}
 function ask(title,fields,fn){
   const ov=modal('<h3>'+title+'</h3>'+fields.map((f,i)=>'<input id="ak'+i+'" type="'+(f[1]||'text')+'" placeholder="'+f[0]+'" style="margin-top:10px" autocomplete="off">').join('')+'<div id="akm" class="tiny" style="margin-top:8px;color:var(--bad)"></div><button class="btn btn-p" id="akGo" style="width:100%;margin-top:12px">Confirm</button>');
   ov.querySelector('#akGo').onclick=async()=>{const v=fields.map((_,i)=>ov.querySelector('#ak'+i).value);const m=await fn(v,ov);if(m)ov.querySelector('#akm').textContent=m};
 }
 function vAdmin(){
-  if(!DB.me.role)return '<div class="card" style="text-align:center;padding:34px"><h2 style="font-size:17px">Staff only</h2></div>';
+  if(DB.me.role!=='owner')return '<div class="card" style="text-align:center;padding:34px"><h2 style="font-size:17px">'+(DB.me.role?'Owner only':'Staff only')+'</h2>'+(DB.me.role?'<p class="tiny muted" style="margin-top:8px">Moderators work from the shield button.</p>':'')+'</div>';
   setTimeout(admLoad,0);
   return '<div class="card"><div class="sec-title">'+(DB.me.role==='owner'?'Owner':'Admin')+' control center</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-p btn-sm" data-sb="inv">Create invitation</button><button class="btn btn-g btn-sm" data-sb="ann">Post announcement</button><button class="btn btn-g btn-sm" data-sb="annoff">Clear announcement</button>'+(DB.me.role==='owner'?'<button class="btn btn-g btn-sm" data-sb="adm">Add / remove admin</button>':'')+'</div><div id="admOut" style="margin-top:10px"></div></div><div id="admBox"><p class="tiny muted" style="margin-top:12px">Loading…</p></div>';
 }
@@ -2188,7 +2230,7 @@ save();
   function stars(){const a=app();if(!a||a.querySelector('.stars'))return;const w=document.createElement('div');w.className='stars';let h='';for(let i=0;i<46;i++){const r=hash('st'+i);h+='<i style="left:'+(r%100)+'%;top:'+((r>>4)%100)+'%;--d:'+(3+r%5)+'s;--dl:-'+(r%7)+'s"></i>'}w.innerHTML=h;a.prepend(w)}
   // glow follows pointer on cards
   document.addEventListener('pointermove',e=>{
-    if(calm())return;
+    if(calm()||e.pointerType!=='mouse')return;
     const c=e.target.closest&&e.target.closest('.post,.card,.comm-card,.kpi');
     if(c){const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left)+'px');c.style.setProperty('--gy',(e.clientY-r.top)+'px')}
     if(e.pointerType==='mouse'&&Math.random()<.18){const t=document.createElement('i');t.className='trail';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),700)}
@@ -2197,12 +2239,14 @@ save();
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
   function reveal(){document.querySelectorAll('#view .post:not(.rv),#view .comm-card:not(.rv),#view .card:not(.rv)').forEach(el=>{if(!io){return}el.classList.add('rv');io.observe(el)})}
   // policy pills on gate
-  function pills(){const f=app().querySelector('.gate-foot');if(!f||app().querySelector('.policy-row'))return;const d=document.createElement('div');d.className='policy-row';d.innerHTML='<span>'+ic('lock')+'Adults only 18+</span><span>'+ic('shield')+'No sexual content</span><span>'+ic('flag')+'Zero harassment</span><span>'+ic('ghost')+'Pseudonymous</span>';f.parentNode.insertBefore(d,f)}
+  function pills(){const f=app().querySelector('.gate-foot');if(!f||app().querySelector('.policy-row'))return;const d=document.createElement('div');d.className='policy-row';d.innerHTML='<span>'+ic('lock')+'Invitation only</span><span>'+ic('shield')+'No sexual content</span><span>'+ic('flag')+'Zero harassment</span><span>'+ic('ghost')+'Pseudonymous</span>';f.parentNode.insertBefore(d,f)}
   const mo=new MutationObserver(()=>{stars();pills();if(!calm())reveal()});
   mo.observe(app(),{childList:true,subtree:false});
   const v=()=>document.getElementById('view');
-  new MutationObserver(()=>{if(!calm())reveal()}).observe(document.body,{childList:true,subtree:true});
-  stars();pills();reveal();
+  const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.target.isConnected){pio.unobserve(en.target);return}en.target.dataset.v=en.isIntersecting?'1':'0'}),{rootMargin:'80px'}):null;
+  function pauseObs(){if(!pio)return;document.querySelectorAll('#app .sec-title:not([data-pv]),#app .grad-text:not([data-pv]),#app .post-head .avatar:not([data-pv]),#app .btn-p:not([data-pv])').forEach(el=>{el.dataset.pv='1';pio.observe(el)})}
+  let mq=0;new MutationObserver(()=>{if(mq||calm())return;mq=requestAnimationFrame(()=>{mq=0;reveal();pauseObs()})}).observe(document.getElementById('app'),{childList:true,subtree:true});
+  stars();pills();reveal();pauseObs();
 })();
 
 /* ---------- v10: extra life ---------- */
@@ -2328,7 +2372,7 @@ function statusSheet(u,after){
   const ov=modal(''),box=ov.querySelector('.modal');
   const draw=()=>{
     box.innerHTML='<h3>@'+esc(u.username)+'</h3><p class="tiny muted" style="margin-top:6px">Choose what this member can do.</p>'
-    +'<div class="sec-title" style="margin:13px 0 7px">Status</div><div class="row" style="gap:6px;flex-wrap:wrap">'+[['active','Active'],['blacklisted','Blacklist'],['banned','Ban']].map(o=>'<button class="chip'+(st.s===o[0]?' on':'')+'" data-s="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'
+    +'<div class="sec-title" style="margin:13px 0 7px">Status</div><div class="row" style="gap:6px;flex-wrap:wrap">'+[['active','Active'],['blacklisted','Blacklist']].concat(OWNER()?[['banned','Ban']]:[]).map(o=>'<button class="chip'+(st.s===o[0]?' on':'')+'" data-s="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'
     +(st.s==='banned'?'<p class="tiny" style="margin-top:8px;color:var(--warn)">Banning asks for your password.</p>':'')
     +(st.s==='active'?'<div class="sec-title" style="margin:13px 0 7px">Disable actions</div><div class="row" style="gap:6px;flex-wrap:wrap">'+RST.map(o=>'<button class="chip'+(st.r.includes(o[0])?' on':'')+'" data-r="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>':'')
     +'<input id="mpWhy" maxlength="200" placeholder="Reason (shown to the member)" value="'+esc(st.why)+'" style="margin-top:12px"><div id="mpErr" class="tiny" style="color:var(--bad);margin-top:8px"></div>'
@@ -2369,14 +2413,14 @@ async function revBranch(id,self){
 const tag=(t,c)=>'<span class="mp-tag'+(c?' '+c:'')+'">'+esc(t)+'</span>';
 const empty=t=>'<p class="mp-empty">'+t+'</p>';
 const stTag=u=>u.status==='banned'?tag('banned','bad'):u.status==='blacklisted'?tag('blacklisted','warn'):u.suspended?tag('suspended','warn'):'';
-const TITLES={home:'Moderator',now:'Now',posts:'Manage posts',users:'Manage members',reports:'Reports',triage:'Triage',appeals:'Appeals',crisis:'Crisis alerts',tools:'Tools',case:'Case file',tree:'Invite tree'};
+const TITLES={get home(){return OWNER()?'Owner panel':'Moderator panel'},ann:'Announcements',contact:'Contact owner',now:'Now',posts:'Manage posts',users:'Manage members',reports:'Reports',triage:'Triage',appeals:'Appeals',crisis:'Crisis alerts',tools:'Tools',case:'Case file',tree:'Invite tree'};
 
 function vHome(){
   const n=openReps().length;
   const tile=(v,t,s,b)=>'<button class="mp-tile" data-mp="go" data-v="'+v+'"><b>'+t+'</b><small>'+s+'</small>'+(b?'<i>'+b+'</i>':'')+'</button>';
   return (MP.lock.on?'<div class="mp-warn">Lockdown is ON: posting is paused for everyone but staff.</div>':'')
    +'<div class="mp-grid">'+tile('now','Now','Follows what you see')+tile('triage','Triage','Swipe through reports',n||'')+tile('reports','Reports','Open reports',n||'')+tile('crisis','Crisis','Priority alerts',MP.cri||'')
-   +tile('posts','Manage posts','Remove or restore')+tile('users','Manage members','Case files and bans')+tile('appeals','Appeals','Review requests')+tile('tools','Tools','Lockdown, invites, tree')+'</div>';
+   +tile('posts','Manage posts','Remove or restore')+tile('users','Manage members','Case files and bans')+tile('appeals','Appeals','Review requests')+tile('tools','Tools',OWNER()?'Lockdown, invites, tree':'Invitation codes')+(OWNER()?tile('ann','Announce','Alarms, warnings, news'):tile('contact','Contact owner','Message directly'))+'</div>';
 }
 async function vNow(){
   const sel=MP.pin||MP.auto;
@@ -2384,7 +2428,7 @@ async function vNow(){
   const d=await describeAsync(sel);if(!d)return empty('Nothing selected.');
   const rev=MP.rev[d.kind+d.id],pinned=!!MP.pin;
   const reps=openReps().filter(r=>r.target_id===d.id);
-  const authorLine=rev?'<b>@'+esc(rev.name)+'</b> '+(rev.revealed?tag('revealed · logged','warn'):''):d.conf?'Anonymous · <button class="mp-link" data-mp="reveal">Reveal author…</button>':(d.authorName?'<b>@'+esc(d.authorName)+'</b>':'<button class="mp-link" data-mp="reveal">Look up author</button>');
+  const authorLine=rev?'<b>@'+esc(rev.name)+'</b> '+(rev.revealed?tag('revealed · logged','warn'):''):d.conf?'Anonymous'+(OWNER()?' · <button class="mp-link" data-mp="reveal">Reveal author…</button>':''):(d.authorName?'<b>@'+esc(d.authorName)+'</b>':'<button class="mp-link" data-mp="reveal">Look up author</button>');
   const canAuthor=!d.conf||!!rev;
   return '<div class="mp-card"><div class="mp-r">'+tag(d.kind+(d.conf?' · confession':''))+tag(pinned?'pinned':'following',pinned?'pin':'')+(d.removed?tag('removed','bad'):'')+'</div>'
    +'<p class="mp-text">'+esc(snip(d.text,220))+'</p>'+(d.note?'<p class="tiny muted">Note: '+esc(d.note)+'</p>':'')
@@ -2405,7 +2449,7 @@ async function vPosts(){
    +(rows.map(p=>'<div class="mp-item"><button class="mp-body-b" data-mp="pinpost" data-id="'+p.id+'"><b>'+esc(snip(p.title||p.body||p.type,70))+'</b><small>'+esc(p.type)+' · '+when(p.created_at)+(p.report_count?' · '+p.report_count+' report'+(p.report_count>1?'s':''):'')+'</small></button>'
     +'<button class="btn btn-sm '+(p.removed?'btn-g':'btn-danger')+'" data-mp="prm" data-id="'+p.id+'" data-on="'+(p.removed?0:1)+'">'+(p.removed?'Restore':'Remove')+'</button></div>').join('')||empty('No posts here.'));
 }
-const usersList=()=>{const q=MP.q.toLowerCase();return MP.users.filter(u=>!q||u.username.toLowerCase().includes(q)).slice(0,80).map(u=>'<button class="mp-rowb" data-mp="case" data-id="'+u.user_id+'"><span><b>@'+esc(u.username)+'</b> '+(u.role?tag(u.role):'')+stTag(u)+'</span><small>'+u.posts+' posts · '+u.reports_against+' reports</small></button>').join('')||empty('No members found.')};
+const usersList=()=>{const q=MP.q.toLowerCase();return MP.users.filter(u=>!q||u.username.toLowerCase().includes(q)).slice(0,80).map(u=>'<button class="mp-rowb" data-mp="case" data-id="'+u.user_id+'"><span><b>@'+esc(u.username)+'</b> '+(u.role?tag(u.role==='admin'?'moderator':u.role):'')+stTag(u)+'</span><small>'+u.posts+' posts · '+u.reports_against+' reports</small></button>').join('')||empty('No members found.')};
 async function vUsers(){await ensureUsers();return '<input id="mpQ" class="mp-in" placeholder="Search members" value="'+esc(MP.q)+'" autocomplete="off"><div id="mpList">'+usersList()+'</div>'}
 async function vReports(){
   await loadReports();const rs=openReps();
@@ -2433,7 +2477,7 @@ async function triDo(k){
   if(k==='remove'){if(await setContent(d,true))await resolveReports(ids,'resolved');return render()}
   if(k==='ban'){const a=await authorOf(d);if(!a)return render();await ensureUsers();const u=uById(a.id)||{user_id:a.id,username:a.name,status:'active',restrictions:[],reason:''};
     if(u.role==='owner'||a.id===DB.me.id){toast('That account cannot be restricted','bad');return render()}
-    statusSheet(Object.assign({},u,{status:'banned'}),async()=>{await resolveReports(ids,'resolved')});}
+    statusSheet(Object.assign({},u,{status:OWNER()?'banned':'blacklisted'}),async()=>{await resolveReports(ids,'resolved')});}
 }
 async function vAppeals(){
   const r=await SB.rpc('admin_list_appeals');if(r.error)return empty(esc(r.error.message));
@@ -2448,8 +2492,9 @@ async function vCrisis(){
     +(c.user_id?'<button class="btn btn-g btn-sm" data-mp="case" data-id="'+c.user_id+'">Case file</button>':'')+'</div></div>').join('')||empty('No crisis alerts.');
 }
 function vTools(){
+  if(!OWNER())return '<div class="mp-grid"><button class="mp-tile" data-mp="newinv"><b>New invitation</b><small>Valid 14 days</small></button><button class="mp-tile" data-mp="go" data-v="contact"><b>Contact owner</b><small>Message directly</small></button></div><div id="mpOut"></div>';
   return '<div class="mp-card"><div class="mp-r">'+tag(MP.lock.on?'Lockdown ON':'Lockdown off',MP.lock.on?'bad':'')+'</div><p class="tiny muted" style="margin:8px 0">'+(MP.lock.on?'Posting, comments and new communities are paused for everyone but staff.'+(MP.lock.reason?' Reason: '+esc(MP.lock.reason):''):'Instantly pauses posting, comments and new communities site-wide.')+'</p><button class="btn btn-sm '+(MP.lock.on?'btn-g':'btn-danger')+'" data-mp="lock" style="width:100%">'+(MP.lock.on?'Resume posting':'Pause posting site-wide')+'</button></div>'
-   +'<div class="mp-grid" style="margin-top:10px"><button class="mp-tile" data-mp="go" data-v="tree"><b>Invite tree</b><small>Who invited whom</small></button><button class="mp-tile" data-mp="newinv"><b>New invitation</b><small>Valid 14 days</small></button><button class="mp-tile" data-mp="ann"><b>Announcement</b><small>Post to everyone</small></button><button class="mp-tile" data-mp="fulladmin"><b>Full admin page</b><small>Admins, logs, more</small></button></div><div id="mpOut"></div>';
+   +'<div class="mp-grid" style="margin-top:10px"><button class="mp-tile" data-mp="go" data-v="tree"><b>Invite tree</b><small>Who invited whom</small></button><button class="mp-tile" data-mp="newinv"><b>New invitation</b><small>Valid 14 days</small></button><button class="mp-tile" data-mp="go" data-v="ann"><b>Announcement</b><small>Alarms, warnings, news</small></button><button class="mp-tile" data-mp="fulladmin"><b>Full admin page</b><small>Admins, logs, more</small></button></div><div id="mpOut"></div>';
 }
 async function vTree(root){
   const r=await SB.rpc('owner_invite_tree');if(r.error)return empty(esc(r.error.message));
@@ -2464,7 +2509,7 @@ async function vCase(id){
   await ensureUsers();const c=r.data,u=c.user,s=c.status||{},me=u.id===DB.me.id,own=u.role==='owner';
   const list=(a,f)=>a&&a.length?a.map(f).join(''):'<p class="tiny muted">None.</p>';
   const st=s.banned?tag('banned','bad'):s.blacklisted?tag('blacklisted','warn'):u.suspended?tag('suspended','warn'):tag('active');
-  return '<div class="mp-card"><div class="mp-r"><b style="font-size:16px">@'+esc(u.username)+'</b>'+(u.role?tag(u.role):'')+st+'</div><p class="tiny muted" style="margin-top:6px">Joined '+when(u.created_at)+(c.invited_by?' · invited by @'+esc(c.invited_by):'')+'</p>'
+  return '<div class="mp-card"><div class="mp-r"><b style="font-size:16px">@'+esc(u.username)+'</b>'+(u.role?tag(u.role==='admin'?'moderator':u.role):'')+st+'</div><p class="tiny muted" style="margin-top:6px">Joined '+when(u.created_at)+(c.invited_by?' · invited by @'+esc(c.invited_by):'')+'</p>'
    +((s.restrictions||[]).length?'<p class="tiny" style="margin-top:6px">Restricted: '+esc(s.restrictions.join(', '))+'</p>':'')+(s.reason?'<p class="tiny muted">Reason: '+esc(s.reason)+'</p>':'')+'</div>'
    +(!me&&!own?'<div class="mp-acts"><button class="btn btn-g btn-sm" data-mp="manage" data-id="'+u.id+'">Suspend / ban / restrict</button><button class="btn btn-g btn-sm" data-mp="susp" data-id="'+u.id+'" data-on="'+(u.suspended?0:1)+'">'+(u.suspended?'Reinstate':'Suspend')+'</button></div>':'')
    +'<div class="mp-sec">Posts ('+c.post_total+')</div>'+(c.hidden_confessions?'<p class="tiny muted">'+c.hidden_confessions+' confession'+(c.hidden_confessions>1?'s are':' is')+' hidden here to keep them anonymous.</p>':'')
@@ -2479,7 +2524,7 @@ async function vCase(id){
 
 /* ----- render / nav ----- */
 let tok=0;
-const VIEWS={home:vHome,now:vNow,posts:vPosts,users:vUsers,reports:vReports,triage:vTriage,appeals:vAppeals,crisis:vCrisis,tools:vTools,case:vCase,tree:vTree};
+const VIEWS={home:vHome,now:vNow,posts:vPosts,users:vUsers,reports:vReports,triage:vTriage,appeals:vAppeals,crisis:vCrisis,tools:vTools,case:vCase,tree:vTree,ann:vAnn,contact:vContact};
 async function render(){
   if(!MP.open)return;const t=++tok,{v,a}=MP.cur,body=Q('#mpBody');if(!body)return;
   const keep=body.dataset.v===v?body.scrollTop:0;Q('#mpTitle').textContent=TITLES[v]||'Moderator';Q('#mpBack').hidden=v==='home';
@@ -2487,6 +2532,8 @@ async function render(){
   if(t!==tok)return;body.innerHTML=h;body.dataset.v=v;body.scrollTop=keep;
   if(v==='users'){const i=Q('#mpQ');if(i)i.oninput=e=>{MP.q=e.target.value;Q('#mpList').innerHTML=usersList()}}
   if(v==='triage')bindTri();
+  if(v==='ann'){const f=()=>{annSave();const p=Q('#annPrev');if(p)p.innerHTML=annHTML({id:'prev',kind:MP.ann.kind,title:MP.ann.title,body:MP.ann.body||'Your message appears here…'},true)};['#annT','#annB'].forEach(x=>{const e=Q(x);if(e)e.oninput=f})}
+  if(v==='contact'){const t=Q('#coT');if(t)t.oninput=()=>{MP.cd=t.value}}
   const al=Q('#mpAlert');if(al){al.hidden=!(MP.cri>0&&v!=='crisis');al.innerHTML=MP.cri>0?'<b>'+MP.cri+' new crisis alert'+(MP.cri>1?'s':'')+'</b><button data-mp="go" data-v="crisis">Open</button>':''}
   padFix();
 }
@@ -2538,11 +2585,43 @@ document.addEventListener('click',e=>{
   if(sel){MP.pin=sel;MP.cur={v:'now'};MP.stack=[{v:'home'}];render();mark(sel)}
 },true);
 
+/* ----- announcements (inline, instant) + contact owner ----- */
+MP.ann={kind:'info',title:'',body:''};MP.cd='';
+const annSave=()=>{const t=Q('#annT'),b=Q('#annB');if(t)MP.ann.title=t.value;if(b)MP.ann.body=b.value};
+async function vAnn(){
+  if(!OWNER())return empty('Only the owner can post announcements.');
+  const r=await SB.from('announcements').select('id,title,body,kind,active,created_at').order('created_at',{ascending:false}).limit(12);
+  const a=MP.ann;
+  return '<div class="mp-sec" style="margin-top:0">New announcement</div>'
+   +'<div class="mp-kinds">'+Object.keys(ANN_K).map(k=>'<button class="mp-kind'+(a.kind===k?' on':'')+'" data-mp="akind" data-k="'+k+'" style="--kc:var(--ak-'+k+')"><span>'+ANN_K[k][0]+'</span><small>'+ANN_K[k][1]+'</small></button>').join('')+'</div>'
+   +'<input id="annT" class="mp-in" maxlength="60" placeholder="Title (optional)" value="'+esc(a.title)+'">'
+   +'<textarea id="annB" class="mp-in" maxlength="300" rows="3" placeholder="What should everyone know? (max 300)">'+esc(a.body)+'</textarea>'
+   +'<div class="mp-sec">Preview</div><div id="annPrev">'+annHTML({id:'prev',kind:a.kind,title:a.title,body:a.body||'Your message appears here…'},true)+'</div>'
+   +'<div class="mp-acts"><button class="btn btn-p btn-sm" data-mp="apost">Post to everyone</button></div>'
+   +'<div class="mp-sec">Recent</div>'+(r.error?empty(esc(r.error.message)):((r.data||[]).map(x=>'<div class="mp-item col"><div style="width:100%">'+annHTML(x,true)+'</div><div class="mp-acts" style="margin:0"><button class="btn btn-g btn-sm" data-mp="atog" data-id="'+x.id+'" data-on="'+(x.active?0:1)+'">'+(x.active?'Hide from everyone':'Show again')+'</button></div></div>').join('')||empty('Nothing posted yet.')));
+}
+const COT=['I need a decision on a member','Urgent: please check this','Question about a rule','Suspicious activity to report'];
+const ownerId=()=>{const o=[...LAB.staff].find(x=>x[1]==='owner');return o&&o[0]};
+function vContact(){
+  const oid=ownerId(),has=oid&&DB.convos.some(c=>c.userId===oid&&!c.request);
+  return '<div class="mp-card"><div class="mp-r">'+tag('Direct line','pin')+'</div><p class="tiny muted" style="margin:8px 0">Goes straight to the owner\'s Messages. No request needed.</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">'+COT.map((t,i)=>'<button class="chip" data-mp="ctpl" data-i="'+i+'">'+esc(t)+'</button>').join('')+'</div><textarea id="coT" class="mp-in" maxlength="1000" rows="5" placeholder="Write to the owner…">'+esc(MP.cd)+'</textarea><div class="mp-acts"><button class="btn btn-p btn-sm" data-mp="csend">Send to owner</button>'+(has?'<button class="btn btn-g btn-sm" data-mp="copen">Open conversation</button>':'')+'</div></div>';
+}
 /* ----- panel clicks ----- */
 async function onBody(e){
   const b=e.target.closest('[data-mp]');if(!b)return;const k=b.dataset.mp,id=b.dataset.id;
   const cur=()=>describeAsync(MP.pin||MP.auto);
   if(k==='go')return nav(b.dataset.v);
+  if(k==='akind'){annSave();MP.ann.kind=b.dataset.k;return render()}
+  if(k==='apost'){annSave();const a=MP.ann,body=a.body.trim();if(!body)return toast('Write the announcement first','bad');b.disabled=true;
+    const r=await SB.rpc('post_announcement',{p_body:body.slice(0,300),p_active:true,p_kind:a.kind,p_title:a.title.trim().slice(0,60)});b.disabled=false;
+    if(r.error)return toast(r.error.message,'bad');
+    DB.anns=[{id:'tmp'+Date.now(),body:body.slice(0,300),kind:a.kind,title:a.title.trim(),createdAt:new Date().toISOString()}].concat((DB.anns||[]).slice(0,2));
+    MP.ann={kind:a.kind,title:'',body:''};if(document.getElementById('view')&&route.name!=='admin')renderView();render();labSend('live','ann',{});toast('Announcement is live','ok');loadAnns(true);return}
+  if(k==='atog'){const on=b.dataset.on==='1',r=await SB.rpc('set_announcement_active',{p_id:id,p_active:on});if(r.error)return toast(r.error.message,'bad');labSend('live','ann',{});await loadAnns();render();toast(on?'Announcement shown':'Announcement hidden','ok');return}
+  if(k==='ctpl'){const t=Q('#coT');if(t){t.value=COT[+b.dataset.i];MP.cd=t.value;t.focus()}return}
+  if(k==='csend'){const t=Q('#coT'),v=(t&&t.value||'').trim();if(!v)return toast('Write a message first','bad');if(nsfw(v))return toast(NSFWMSG,'bad');b.disabled=true;
+    const r=await SB.rpc('contact_owner',{p_body:v});b.disabled=false;if(r.error)return toast(r.error.message,'bad');MP.cd='';await syncChat();labDMAll();toast('Sent to the owner','ok');return render()}
+  if(k==='copen'){const oid=ownerId(),c=oid&&DB.convos.find(x=>x.userId===oid);if(c){toggle(false);go('messages',c.id)}return}
   if(k==='case')return nav('case',id);
   if(k==='tree')return nav('tree',id);
   if(k==='rmonly'){MP.rmOnly=b.dataset.v==='1';return render()}
@@ -2629,7 +2708,7 @@ function build(){
 /* keep everything in sync with sign-in state */
 setInterval(()=>{
   const inn=!!DB.me;if(inn&&!MP.siteCh)siteWatch();if(!inn&&MP.siteCh)siteStop();
-  const o=OWNER();if(o&&!MP.started)startStaff();else if(!o&&MP.started)stopStaff();
+  const o=!!(DB.me&&DB.me.role);if(o&&!MP.started)startStaff();else if(!o&&MP.started)stopStaff();
   if(inn)drawLock();
 },1200);
 })();
@@ -2657,12 +2736,15 @@ async function labStart(){
   labChan('live',{presence:{key:DB.me.id}},ch=>{
     ch.on('broadcast',{event:'react'},m=>labFloat(m.payload));
     ch.on('broadcast',{event:'capsule'},()=>{if(LAB.cur==='capsules')labCap.load()});
+    ch.on('broadcast',{event:'ann'},()=>loadAnns());
     ch.on('presence',{event:'sync'},()=>{LAB.online=Object.keys(ch.presenceState()).length;labDockPaint()});
   },ch=>{if(DB.me&&DB.me.privacy.online!==false)ch.track({t:Date.now()})});
   labChan('user:'+DB.me.id,{},ch=>ch.on('broadcast',{event:'match'},m=>labMatch.found(m.payload&&m.payload.match_id)));
-  labLoadStyles();labDMAll();labDock();
+  labLoadStyles();labDMAll();labDock();loadStaff();loadAnns(true);
   try{const s=await labRpc('streak_checkin');LAB.streak=s;if(s.new_day)toast('\uD83D\uDD25 Day '+s.streak+' streak with your ghost','ok')}catch(e){}
   LAB.timers.push(setInterval(()=>{if(LAB.tickFn)LAB.tickFn()},1000));
+  LAB.timers.push(setInterval(()=>{if(!document.hidden&&DB.me)loadAnns()},45000));
+  LAB.timers.push(setInterval(()=>{if(!document.hidden&&DB.me)loadStaff()},300000));
   LAB.timers.push(setInterval(()=>{if(document.hidden||!DB.me)return;if(typeof liveCh!=='undefined'&&liveCh&&liveCh.state!=='joined')liveRefresh('messages')},20000));
 }
 function labStop(){
@@ -2787,6 +2869,7 @@ function labAfterRender(){
   if(LAB.cur&&LAB.cur!==n&&LABV[LAB.cur]&&LABV[LAB.cur].leave)LABV[LAB.cur].leave();
   if(LAB.on)labDMAll();
   LAB.cur=LABV[n]?n:null;
+  annInject();
   if(LAB.cur)LABV[n].mount();
   const d=$('#liveDock');if(d)d.classList.toggle('hide',n==='messages'||n==='match'||n==='room');
 }
@@ -3001,6 +3084,38 @@ document.addEventListener('click',e=>{
   else if(a==='gset')labGhost.set(t.dataset.k,t.dataset.v);
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||!e.target||e.target.id!=='labIn')return;e.preventDefault();if(LAB.cur==='match')labMatch.send();else if(LAB.cur==='room')labRoom.send()});
+
+
+/* ===================== STAFF BADGES + ANNOUNCEMENTS + SPEED ===================== */
+LAB.staff=new Map();
+const sbadge=id=>{const r=LAB.staff.get(id);return r==='owner'?'<span class="sb sb-owner">\uD83D\uDC51 Owner</span>':r?'<span class="sb sb-mod">\uD83D\uDEE1\uFE0F Moderator</span>':''};
+async function loadStaff(){try{const r=await SB.rpc('staff_roles');if(!r.error){LAB.staff=new Map((r.data||[]).map(x=>[x.user_id,x.role]));labRepaint()}}catch(e){}}
+const ANN_K={info:['\u2139\uFE0F','Info'],warning:['\u26A0\uFE0F','Warning'],alarm:['\uD83D\uDEA8','Alarm'],success:['\u2705','Good news'],event:['\uD83D\uDCC5','Event'],maintenance:['\uD83D\uDEE0\uFE0F','Maintenance'],celebration:['\uD83C\uDF89','Celebration']};
+const annDis=()=>{try{return new Set(JSON.parse(localStorage.getItem('ann.dis')||'[]'))}catch(e){return new Set()}};
+function annHTML(a,noclose){const k=ANN_K[a.kind]?a.kind:'info',hot=k==='alarm'||k==='warning';
+  return '<div class="ann ann-'+k+'" role="'+(hot?'alert':'status')+'" data-ann="'+esc(a.id)+'"><span class="ann-i">'+ANN_K[k][0]+'</span><div class="ann-b"><b>'+esc(a.title||ANN_K[k][1])+'</b><p>'+esc(a.body)+'</p></div>'+(noclose?'':'<button class="ann-x" data-annx="'+esc(a.id)+'" aria-label="Dismiss">\u2715</button>')+'</div>'}
+function bannerHTML(){const d=annDis();return (DB.anns||[]).filter(a=>!d.has(a.id)).map(a=>annHTML(a)).join('')}
+async function loadAnns(quiet){
+  try{const r=await SB.from('announcements').select('id,body,kind,title,created_at').eq('active',true).order('created_at',{ascending:false}).limit(3);if(r.error)return;
+    const old=new Set((DB.anns||[]).map(a=>a.id)),next=(r.data||[]).map(x=>({id:x.id,body:x.body,kind:x.kind||'info',title:x.title||'',createdAt:x.created_at}));
+    const sig=a=>a.map(x=>x.id+x.kind+x.title+x.body).join('|');if(sig(next)===sig(DB.anns||[]))return;
+    const fresh=next.filter(a=>!old.has(a.id));DB.anns=next;const a0=next[0];if(DB.adm)DB.adm.banner={on:!!a0,text:a0?a0.body:'',from:''};save();
+    if(fresh.some(a=>a.kind==='alarm')&&!(DB.me&&DB.me.role==='owner')){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+    if(!quiet&&DB.me&&document.getElementById('view')&&!document.querySelector('#app .ov')&&route.name!=='admin')renderView();
+  }catch(e){}
+}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-annx]');if(!x)return;const id=x.dataset.annx,d=annDis();d.add(id);try{localStorage.setItem('ann.dis',JSON.stringify([...d].slice(-50)))}catch(_){}
+  const el=x.closest('.ann');if(el){el.style.opacity='0';el.style.transform='translateY(-6px)';setTimeout(()=>el.remove(),180)}});
+function annInject(){if(route.name==='home'||route.name==='admin')return;const v=$('#view');if(!v||v.querySelector('.ann'))return;const d=annDis(),al=(DB.anns||[]).filter(a=>a.kind==='alarm'&&!d.has(a.id));if(al.length)v.insertAdjacentHTML('afterbegin',al.map(a=>annHTML(a)).join(''))}
+
+/* never re-render the feed in the middle of a scroll */
+let labScrollAt=0;addEventListener('scroll',()=>{labScrollAt=Date.now()},{passive:true});
+function labWhenIdle(fn,t0){t0=t0||Date.now();if(Date.now()-labScrollAt<160&&Date.now()-t0<1500)return setTimeout(()=>labWhenIdle(fn,t0),120);fn()}
+
+/* cache avatar art (fresh gradient ids on every use so nothing breaks) */
+(function(){const _a=avArt,C=new Map();let n=0;
+  avArt=function(s,z){const k=s+'|'+z,e=C.get(k);if(e)return e.id?e.h.split(e.id).join('v'+(++n)+'x'):e.h;
+    const h=_a(s,z),m=/id="(v[0-9a-z]+_\d+)"/.exec(h);if(C.size>500)C.clear();C.set(k,{h,id:m&&m[1]});return h}})();
 
 }
 (function loadSupabaseSdk(){
