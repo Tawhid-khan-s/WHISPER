@@ -85,6 +85,31 @@ html.mp-open #mpUndos{bottom:calc(var(--mp-pad,0px) + 12px)}
 #mpLockBar{position:fixed;top:0;left:0;right:0;z-index:90;padding:5px 10px;background:#B91C1C;color:#fff;text-align:center;font-size:11.5px;font-weight:700;cursor:default}
 #mpLockBar[hidden]{display:none}
 .mp-sel{outline:2px solid #22D3EE!important;outline-offset:2px}
+
+.adm-hero{padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(139,92,246,.20),rgba(56,189,248,.10));border:1px solid var(--line2)}
+.adm-hero h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
+.adm-hero p{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
+.adm-tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 2px 12px;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.adm-tab.on{background:linear-gradient(135deg,var(--primary),#4F7BF7);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+.adm-tab i{font-style:normal;min-width:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:10.5px;line-height:18px;text-align:center}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm-tile{text-align:left;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:block;width:100%}
+.adm-tile b{font-size:26px;font-weight:800;display:block;letter-spacing:-.02em;line-height:1.15}
+.adm-tile small{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em}
+.adm-tile.alert{border-color:rgba(248,113,113,.5);background:linear-gradient(180deg,rgba(248,113,113,.08),var(--surface))}
+.adm-sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.adm-sec>header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.adm-sec>header>div{flex:1;min-width:0}
+.adm-sec h3{font-size:15px;font-weight:700;margin:0}
+.adm-sec header p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.adm-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface3);font-size:17px;flex:none}
+.adm-body{display:flex;flex-direction:column;gap:10px}
+.adm-prov{padding:12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.adm-body label.tiny{color:var(--muted);margin-bottom:-4px}
+.adm-body input.mp-in,.adm-body select.mp-in{width:100%}
+.adm-stack{display:block}
 </style>
 <style id="whisper-css">
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1046,7 +1071,7 @@ function renderRegister(){
 /* ---------- shell ---------- */
 const NAV=[['home','Home','home'],['explore','Explore','compass'],['confessions','Confessions','ghost'],['communities','Communities','users'],['lab','Ghost Lab','bolt'],['polls','Polls','chart'],['more','More','more'],['messages','Messages','mail'],['notifications','Notifications','bell'],['profile','Profile','user'],['settings','Settings','cog']];
 const SRCH={home:'Search posts, ghosts, tags',confessions:'Search confessions',polls:'Search polls',communities:'Search communities'};
-const TITLES={safety:'Safety center',home:'Home feed',explore:'Explore',confessions:'Confession wall',communities:'Communities',polls:'Community polls',messages:'Messages',notifications:'Notifications',profile:'Your ghost',settings:'Settings',community:'Community',member:'Ghost profile',admin:'Control center',legal:'Rules & safety',more:'More',trending:'Trending',saved:'Saved',lab:'Ghost Lab',match:'Blind Ghost Match',room:'Midnight Room',daily:'Answer to Unlock',capsules:'Time Capsules',ghost:'Evolving Ghost'};
+const TITLES={axis:'AXIS',safety:'Safety center',home:'Home feed',explore:'Explore',confessions:'Confession wall',communities:'Communities',polls:'Community polls',messages:'Messages',notifications:'Notifications',profile:'Your ghost',settings:'Settings',community:'Community',member:'Ghost profile',admin:'Control center',legal:'Rules & safety',more:'More',trending:'Trending',saved:'Saved',lab:'Ghost Lab',match:'Blind Ghost Match',room:'Midnight Room',daily:'Answer to Unlock',capsules:'Time Capsules',ghost:'Evolving Ghost'};
 const NAVMAP={match:'lab',room:'lab',daily:'lab',capsules:'lab',ghost:'lab',member:'explore',community:'communities',trending:'more',saved:'more',legal:'more',safety:'more'};
 const navOn=k=>(NAVMAP[route.name]||route.name)===k;
 function render(){if(!DB.adm||!DB.ext)ensureExt();if(A().flags.maint&&!adminOk&&DB.me){paint('<div class="card" style="margin:60px 20px;text-align:center"><h2>Back soon</h2><p class="muted">Maintenance in progress.</p></div>');return}
@@ -1105,7 +1130,7 @@ function restoreFields(v,o){v.querySelectorAll('input,textarea,select').forEach(
 function syncBadges(){const k={notifications:DB.notifications.filter(n=>!n.read).length,messages:DB.convos.filter(c=>c.request&&!c.fromMe).length+DB.convos.filter(c=>!c.request&&c.messages.some(m=>m.from==='them'&&!m.readAt)).length};app().querySelectorAll('.nav-l[data-go],.bn[data-go]').forEach(b=>{const n=k[b.dataset.go]||0;let el=b.querySelector('.n');if(!n){if(el)el.remove();return}if(!el){el=document.createElement('span');el.className='n';b.appendChild(el)}el.textContent=n})}
 function renderView0(){if(!DB.adm||!DB.ext)ensureExt();
   const v=$('#view'); if(!v)return; keepDraft();const snap=snapFields(v);
-  const map={safety:vSafety,home:vHome,explore:vExplore,confessions:vConfessions,communities:vCommunities,polls:vPolls,messages:vMessages,notifications:vNotifs,profile:vProfile,settings:vSettings,community:vCommunity,member:vMember,admin:vAdmin,legal:vLegal,more:vMore,trending:vTrending,saved:vSaved,lab:vLab,match:vLabMatch,room:vLabRoom,daily:vLabDaily,capsules:vLabCap,ghost:vLabGhost};
+  const map={axis:vAxis,safety:vSafety,home:vHome,explore:vExplore,confessions:vConfessions,communities:vCommunities,polls:vPolls,messages:vMessages,notifications:vNotifs,profile:vProfile,settings:vSettings,community:vCommunity,member:vMember,admin:vAdmin,legal:vLegal,more:vMore,trending:vTrending,saved:vSaved,lab:vLab,match:vLabMatch,room:vLabRoom,daily:vLabDaily,capsules:vLabCap,ghost:vLabGhost};
   const _y=window.scrollY;v.innerHTML=(map[route.name]||vHome)();restoreFields(v,snap);if(window.scrollY!==_y)window.scrollTo(0,_y);
   if(route.name==='messages'){hookMessages();labDMOpen()}labAfterRender();syncBadges();
 }
@@ -1309,7 +1334,7 @@ function vProfile(){
 function vSettings(){
   const p=DB.me.privacy;
   const t=(k,label,desc)=>'<div class="set-row"><div><b>'+label+'</b><small>'+desc+'</small></div><button role="switch" aria-checked="'+(!!p[k])+'" class="sw'+(p[k]?' on':'')+'" data-act="priv" data-id="'+k+'" aria-label="'+label+'"></button></div>';
-  return accountCard()+'<div class="card" style="margin-top:12px"><div class="sec-title">Privacy</div>'
+  return accountCard()+(DB.me.role==='owner'?'<div class="card" style="margin-top:12px"><div class="spread"><div><b>AXIS &amp; owner tools</b><p class="tiny muted">API keys, autonomy and the review queue now live in the Owner panel under the AXIS tab.</p></div><button class="btn btn-p btn-sm" data-go="admin" data-admt="axis">Open</button></div></div>':'')+'<div class="card" style="margin-top:12px"><div class="sec-title">Privacy</div>'
    +t('requests','Message requests','Allow ghosts who are not in a conversation with you to send a request.')
    +t('dms','Direct messages','Allow accepted conversations to keep sending messages.')
    +t('online','Activity hints','Show rough activity in your profile. Never a real timestamp of your real life.')
@@ -2172,23 +2197,134 @@ function ask(title,fields,fn){
   const ov=modal('<h3>'+title+'</h3>'+fields.map((f,i)=>'<input id="ak'+i+'" type="'+(f[1]||'text')+'" placeholder="'+f[0]+'" style="margin-top:10px" autocomplete="off">').join('')+'<div id="akm" class="tiny" style="margin-top:8px;color:var(--bad)"></div><button class="btn btn-p" id="akGo" style="width:100%;margin-top:12px">Confirm</button>');
   ov.querySelector('#akGo').onclick=async()=>{const v=fields.map((_,i)=>ov.querySelector('#ak'+i).value);const m=await fn(v,ov);if(m)ov.querySelector('#akm').textContent=m};
 }
+const AXIS_UI={status:null,access:[]};
+function vAxis(){
+  if(!DB.me||!DB.me.role)return '<div class="card"><h3>AXIS is private</h3><p class="tiny muted" style="margin-top:8px">Only the owner and people explicitly granted access can use AXIS.</p></div>';
+  setTimeout(axisLoad,0);
+  return '<div id="axisRoot"><div class="card"><b>AXIS · private operations assistant</b><p class="tiny muted" style="margin-top:8px">Checking your access and system status…</p></div></div>';
+}
+async function axisInvoke(body){
+  const r=await SB.functions.invoke('axis-api',{body});
+  if(r.error){let msg=null;try{const c=r.error.context;if(c&&typeof c.json==='function'){const j=await c.json();msg=j&&j.error}}catch(_){}
+    throw new Error(msg||(r.data&&r.data.error)||r.error.message||'AXIS request failed')}
+  if(r.data&&r.data.error)throw new Error(r.data.error);
+  return r.data||{};
+}
+function axisQueueHtml(){const q=AXIS_UI.queue||[],owner=AXIS_UI.status&&AXIS_UI.status.is_owner,s=(AXIS_UI.status||{}).settings||{};
+  const mode={off:'Off',suggest:'Suggest only',auto_safe:'Auto-hide clear violations'}[s.autonomy_mode]||'-';
+  const h='<div class="mp-sec">Review queue · autonomy: '+esc(mode)+'</div>';
+  if(!q.length)return h+'<div class="mp-card"><p class="tiny muted">Nothing needs your attention.</p></div>';
+  return h+q.map(i=>{const auto=i.applied;const tag=auto?'<span class="mp-tag">Auto-hidden</span>':'<span class="mp-tag bad">Needs review</span>';
+    return '<div class="mp-card" style="margin-bottom:8px"><div class="spread"><b>'+esc(i.kind)+' · '+esc(i.category||'flag')+'</b>'+tag+'</div><p class="tiny" style="margin:6px 0;overflow-wrap:anywhere">'+esc(i.excerpt||'')+'</p><p class="tiny muted">'+esc(i.reason||'')+(i.confidence!=null?' · '+Math.round(i.confidence*100)+'%':'')+'</p>'
+      +(owner?'<div class="mp-acts">'+(auto?'<button class="btn btn-g btn-sm" data-axis="qundo" data-id="'+esc(i.id)+'">Undo hide</button>':'<button class="btn btn-danger btn-sm" data-axis="qapprove" data-id="'+esc(i.id)+'">Hide it</button><button class="btn btn-g btn-sm" data-axis="qdismiss" data-id="'+esc(i.id)+'">Dismiss</button>')+'</div>':'')+'</div>'}).join('')}
+function axisRender(err){
+  const root=document.getElementById('axisRoot');if(!root)return;
+  if(err){root.innerHTML='<div class="card"><div class="row"><b>AXIS access</b><span class="badge badge-bad">Unavailable</span></div><p class="tiny" style="color:var(--bad);margin-top:8px">'+esc(err)+'</p><button class="btn btn-g btn-sm" data-axis="reload" style="margin-top:12px">Try again</button></div>';return;}
+  const s=AXIS_UI.status||{},u=s.usage||{},st=s.settings||{},providers=s.providers||{};
+  const connected=providers.gemini||providers.openrouter;
+  root.innerHTML='<div class="card"><div class="spread"><div><div class="sec-title">WHISPER · AI OPERATIONS</div><h2 style="font-size:21px">AXIS</h2><p class="tiny muted">Private AI operations assistant</p></div><span class="badge '+(connected?'badge-ok':'badge-warn')+'">'+(connected?'AI connected':'API pending')+'</span></div>'
+   +'<div class="mp-grid" style="margin-top:14px"><div class="mp-card"><b>'+Number(u.ai_requests||0)+' / '+Number(st.daily_ai_request_limit||0)+'</b><small>AI requests today</small></div><div class="mp-card"><b>'+(st.repair_mode==='safe_reversible'?'Safe repair mode':'Review mode')+'</b><small>Major changes require owner approval</small></div></div>'
+   +'<div class="mp-sec">Provider status</div><div class="mp-card"><p class="tiny">Gemini: <b>'+(providers.gemini?'Connected':'Not connected')+'</b></p><p class="tiny">OpenRouter: <b>'+(providers.openrouter?'Connected':'Not connected')+'</b></p><p class="tiny muted">AXIS tries Gemini first, then automatically falls back to OpenRouter if Gemini fails or reaches its limit.</p></div>'
+   +axisQueueHtml()
+   +'<div class="mp-sec">Chat with AXIS</div><div id="axisTranscript" class="mp-card" style="min-height:110px;max-height:280px;overflow:auto"><p class="tiny muted">This conversation stays in this browser session and is not saved to the database.</p></div>'
+   +'<textarea id="axisInput" class="mp-in" rows="3" maxlength="2000" placeholder="Ask AXIS about WHISPER operations…" style="margin-top:8px"></textarea><div class="mp-acts"><button class="btn btn-p btn-sm" data-axis="send">Send to AXIS</button><span class="tiny muted">Max 2,000 characters</span></div>'
+   +'<div class="mp-sec">System status</div><div class="mp-card"><p class="tiny">Public content monitoring: <b>'+(st.public_content_monitoring?'On':'Off')+'</b></p><p class="tiny">Private DMs: <b>Never scanned</b></p><p class="tiny">Website checks: <b>'+(st.health_checks_enabled?'Enabled':'Disabled')+'</b></p><p class="tiny">Last health check: <b>'+((s.health||[])[0]?ago(new Date(s.health[0].checked_at).getTime()):'Not run yet')+'</b></p><p class="tiny">Urgent reserve: <b>'+Number(st.reserve_urgent_requests||0)+'</b> requests/day</p></div>';
+  (s.notifications||[]).forEach(n=>{const t=document.createElement('div');t.className='mp-item';const wrap=document.createElement('div');const b=document.createElement('b');b.textContent=n.title;const sm=document.createElement('small');sm.textContent=n.body;wrap.append(b,sm);t.appendChild(wrap);const tr=root.querySelector('#axisTranscript');if(tr)root.insertBefore(t,tr.nextSibling)});
+}
+async function axisLoad(){if(!document.getElementById('axisRoot'))return;try{AXIS_UI.status=await axisInvoke({action:'status'});AXIS_UI.access=[];if(AXIS_UI.status.is_owner){const a=await axisInvoke({action:'list_access'});AXIS_UI.access=a.access||[]}try{AXIS_UI.queue=(await axisInvoke({action:'queue_list'})).items||[]}catch(_){AXIS_UI.queue=[]}axisRender();}catch(e){axisRender(e.message||String(e));}}
+
+async function axisSettingsLoad(){
+  const root=document.getElementById('axisOwnerSettings');if(!root||DB.me?.role!=='owner')return;
+  try{
+    const st=await axisInvoke({action:'status'}),settings=st.settings||{},providers=st.providers||{};
+    const a=await axisInvoke({action:'list_access'}),access=a.access||[];
+    const conn=providers.gemini||providers.openrouter;
+    const sec=(ico,t,sub,body,badge)=>'<section class="adm-sec"><header><span class="adm-ico">'+ico+'</span><div><h3>'+t+'</h3><p>'+sub+'</p></div>'+(badge||'')+'</header><div class="adm-body">'+body+'</div></section>';
+    const prov=(id,label,on,ph,key)=>'<div class="adm-prov"><div class="spread"><b>'+label+'</b><span class="badge '+(on?'badge-ok':'badge-warn')+'">'+(on?'Connected':'Not connected')+'</span></div><input class="mp-in" id="'+id+'" type="password" autocomplete="new-password" placeholder="'+ph+'"><div class="row" style="gap:8px"><button class="btn btn-p btn-sm" data-axis="connect-'+key+'">'+(on?'Replace key':'Connect')+'</button><button class="btn btn-g btn-sm" data-axis="remove-'+key+'" '+(!on?'disabled':'')+'>Remove</button></div></div>';
+    const chk=(id,on,txt)=>'<label class="check '+(on?'on':'')+'"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'> '+txt+'</label>';
+    const modes=[['off','Off: watch nothing'],['suggest','Suggest only: queue everything for me'],['auto_safe','Auto-hide clear spam, explicit sexual content and doxxing; queue the rest']];
+    root.innerHTML=
+      sec('🔑','AI providers','Gemini is tried first, OpenRouter is the automatic fallback. Keys are encrypted in Vault and never shown again.',
+        prov('axisGeminiKey','Gemini',!!providers.gemini,'Paste Gemini API key','gemini')+prov('axisOpenRouterKey','OpenRouter',!!providers.openrouter,'Paste OpenRouter API key','openrouter'),
+        '<span class="badge '+(conn?'badge-ok':'badge-warn')+'">'+(conn?'Active':'No API')+'</span>')
+      +sec('🛡️','Autonomy','What AXIS may do while you are away.',
+        '<select id="axisAutonomy" class="mp-in">'+modes.map(o=>'<option value="'+o[0]+'"'+((settings.autonomy_mode||'auto_safe')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'
+        +'<label class="tiny">Max auto-hides per hour (circuit breaker)</label><input id="axisCap" class="mp-in" type="number" min="1" max="50" value="'+Number(settings.auto_action_hourly_cap||8)+'">'
+        +'<p class="note">Auto-hides are reversible and listed in the Review queue with an Undo button. AXIS never touches DMs, never bans or deletes, never reveals anonymous authors, and leaves self-harm posts to you.</p>')
+      +sec('⚙️','Monitoring &amp; limits','What AXIS watches and how much AI it may use.',
+        '<label class="tiny">Website URL for health checks</label><input id="axisWebsite" class="mp-in" maxlength="500" placeholder="https://your-whisper-site.example" value="'+esc(settings.website_url||'')+'">'
+        +'<label class="tiny">Daily AI request limit</label><input id="axisLimit" class="mp-in" type="number" min="0" max="500" value="'+Number(settings.daily_ai_request_limit||20)+'">'
+        +'<label class="tiny">Reserved urgent requests</label><input id="axisReserve" class="mp-in" type="number" min="0" max="50" value="'+Number(settings.reserve_urgent_requests||3)+'">'
+        +chk('axisPublic',settings.public_content_monitoring,'Monitor public posts, comments and reports')
+        +chk('axisHealth',settings.health_checks_enabled,'Enable scheduled website health checks')
+        +chk('axisSummary',settings.daily_summary_enabled,'Daily summary')
+        +chk('axisPaused',settings.ai_paused,'Pause AI calls'))
+      +'<button class="btn btn-p" data-axis="save" style="width:100%;margin-bottom:12px">Save autonomy &amp; limits</button>'
+      +sec('👥','Delegated access','Only existing admins and moderators can be granted AXIS chat. They never see these settings.',
+        '<div class="row"><input class="mp-in" id="axisGrantName" maxlength="24" placeholder="Exact WHISPER username"><button class="btn btn-p btn-sm" data-axis="grant">Grant</button></div>'
+        +(access.length?access.map(x=>'<div class="mp-item"><div><b>@'+esc(x.username)+'</b><small>'+(x.revoked_at?'Revoked':'Granted '+ago(new Date(x.granted_at).getTime()))+'</small></div>'+(x.revoked_at?'<span class="mp-tag bad">Revoked</span>':'<button class="btn btn-danger btn-sm" data-axis="revoke" data-user="'+esc(x.username)+'">Revoke</button>')+'</div>').join(''):'<p class="tiny muted">No delegated users yet.</p>'));
+  }catch(e){root.innerHTML='<p class="tiny" style="color:var(--bad)">'+esc(e.message||String(e))+'</p>';}
+}
+async function axisConnectProvider(provider){
+  const id=provider==='gemini'?'axisGeminiKey':'axisOpenRouterKey',input=document.getElementById(id),key=input?.value.trim();
+  if(!key)return toast('Paste the '+(provider==='gemini'?'Gemini':'OpenRouter')+' API key first.','bad');
+  try{await axisInvoke({action:'save_provider_key',provider,api_key:key});input.value='';toast((provider==='gemini'?'Gemini':'OpenRouter')+' connected successfully','ok');await axisSettingsLoad();}
+  catch(e){toast(e.message||String(e),'bad');}
+}
+async function axisRemoveProvider(provider){
+  if(!confirm('Remove the '+(provider==='gemini'?'Gemini':'OpenRouter')+' API key from AXIS?'))return;
+  try{await axisInvoke({action:'remove_provider_key',provider});toast('Provider key removed','ok');await axisSettingsLoad();}
+  catch(e){toast(e.message||String(e),'bad');}
+}
+function axisAppend(who,msg){const box=document.getElementById('axisTranscript');if(!box)return;const row=document.createElement('div');row.style.cssText='padding:8px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere';const b=document.createElement('b');b.textContent=who+' · ';const span=document.createElement('span');span.textContent=msg;row.append(b,span);box.appendChild(row);box.scrollTop=box.scrollHeight;}
+async function axisSend(){const input=document.getElementById('axisInput');if(!input)return;const message=input.value.trim();if(!message)return;input.value='';axisAppend('You',message);axisAppend('AXIS','Thinking…');const box=document.getElementById('axisTranscript'),pending=box&&box.lastElementChild;try{AXIS_UI.hist=AXIS_UI.hist||[];const r=await axisInvoke({action:'chat',message,history:AXIS_UI.hist.slice(-8)});AXIS_UI.hist.push({role:'user',content:message},{role:'assistant',content:r.answer||''});if(pending)pending.remove();axisAppend('AXIS',(r.provider?'['+r.provider+'] ':'')+(r.answer||'No response returned.'));}catch(e){if(pending)pending.remove();axisAppend('AXIS',e.message||String(e));}}
+async function axisManage(action,username){await axisInvoke({action,username});toast(action==='grant_access'?'AXIS access granted':'AXIS access revoked','ok');await axisLoad();}
+async function axisSave(){const get=id=>document.getElementById(id);try{await axisInvoke({action:'update_settings',website_url:get('axisWebsite').value,daily_ai_request_limit:Number(get('axisLimit').value),reserve_urgent_requests:Number(get('axisReserve').value),public_content_monitoring:get('axisPublic').checked,health_checks_enabled:get('axisHealth').checked,daily_summary_enabled:get('axisSummary').checked,ai_paused:get('axisPaused').checked,autonomy_mode:get('axisAutonomy').value,auto_action_hourly_cap:Number(get('axisCap').value)});toast('AXIS settings saved','ok');await axisLoad();}catch(e){toast(e.message||String(e),'bad');}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-axis]');if(!b)return;const a=b.dataset.axis;try{if(a==='reload')await axisLoad();else if(a==='send')await axisSend();else if(a==='grant'){const i=document.getElementById('axisGrantName');if(i&&i.value.trim())await axisManage('grant_access',i.value.trim());await axisSettingsLoad();}else if(a==='revoke'){await axisManage('revoke_access',b.dataset.user);await axisSettingsLoad();}else if(a==='qapprove'||a==='qdismiss'||a==='qundo'){await axisInvoke({action:'queue_decide',id:b.dataset.id,decision:a==='qapprove'?'approve':a==='qdismiss'?'dismiss':'undo'});toast('Done','ok');await axisLoad();}else if(a==='save')await axisSave();else if(a==='connect-gemini')await axisConnectProvider('gemini');else if(a==='connect-openrouter')await axisConnectProvider('openrouter');else if(a==='remove-gemini')await axisRemoveProvider('gemini');else if(a==='remove-openrouter')await axisRemoveProvider('openrouter');}catch(x){toast(x.message||String(x),'bad');}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target&&e.target.id==='axisInput'){e.preventDefault();axisSend();}});
+
+const ADM={tab:'overview',S:null,n:null,axisNeeds:null};
 function vAdmin(){
   if(DB.me.role!=='owner')return '<div class="card" style="text-align:center;padding:34px"><h2 style="font-size:17px">'+(DB.me.role?'Owner only':'Staff only')+'</h2>'+(DB.me.role?'<p class="tiny muted" style="margin-top:8px">Moderators work from the shield button.</p>':'')+'</div>';
-  setTimeout(admLoad,0);
-  return '<div class="card"><div class="sec-title">'+(DB.me.role==='owner'?'Owner':'Admin')+' control center</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-p btn-sm" data-sb="inv">Create invitation</button><button class="btn btn-g btn-sm" data-sb="ann">Post announcement</button><button class="btn btn-g btn-sm" data-sb="annoff">Clear announcement</button>'+(DB.me.role==='owner'?'<button class="btn btn-g btn-sm" data-sb="adm">Add / remove admin</button>':'')+'</div><div id="admOut" style="margin-top:10px"></div></div><div id="admBox"><p class="tiny muted" style="margin-top:12px">Loading…</p></div>';
+  setTimeout(()=>{admRender();admLoad()},0);
+  return '<div class="adm-hero"><h2>Owner control center</h2><p>Everything you manage, in one place.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-p btn-sm" data-sb="inv">Create invitation</button><button class="btn btn-g btn-sm" data-sb="ann">Post announcement</button><button class="btn btn-g btn-sm" data-sb="annoff">Clear announcement</button><button class="btn btn-g btn-sm" data-sb="adm">Add / remove admin</button></div><div id="admOut" style="margin-top:10px"></div></div><div class="adm-tabs" id="admTabs"></div><div id="admBox"></div>';
 }
+function admTabsHtml(){const n=ADM.n||{};const T=[['overview','Overview',0],['axis','AXIS',ADM.axisNeeds||0],['reports','Reports',(n.reports||0)+(n.appeals||0)],['safety','Safety',n.crisis||0],['members','Members',0],['content','Content',0],['log','Log',0]];
+  return T.map(t=>'<button class="adm-tab'+(ADM.tab===t[0]?' on':'')+'" data-admt="'+t[0]+'">'+t[1]+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>').join('')}
+function admOverview(){const n=ADM.n||{};const tile=(v,l,tab,al)=>'<button class="adm-tile'+(al&&v?' alert':'')+'" data-admt="'+tab+'"><b>'+(v==null?'–':v)+'</b><small>'+l+'</small></button>';
+  return '<div class="adm-grid">'+tile(n.reports,'Open reports','reports',1)+tile(n.appeals,'Appeals','reports',1)+tile(n.crisis,'New crisis alerts','safety',1)+tile(ADM.axisNeeds,'AXIS needs review','axis',1)+tile(n.members,'Members','members')+tile(n.posts,'Recent posts','content')+'</div>'
+   +'<section class="adm-sec" style="margin-top:12px"><header><span class="adm-ico">🤖</span><div><h3>AXIS</h3><p>Your AI operations assistant</p></div><button class="btn btn-g btn-sm" data-admt="axis">Open</button></header><div class="adm-body" id="admAxis"><p class="tiny muted">Checking status…</p></div></section>'}
+async function admAxisLine(){const el=document.getElementById('admAxis');if(!el)return;
+  try{const st=await axisInvoke({action:'status'}),s=st.settings||{},pv=st.providers||{},q=st.queue||{};
+    ADM.axisNeeds=q.needs_owner||0;const tb=document.getElementById('admTabs');if(tb)tb.innerHTML=admTabsHtml();
+    const mode={off:'Off',suggest:'Suggest only',auto_safe:'Auto-hide clear violations'}[s.autonomy_mode]||'–';
+    const e2=document.getElementById('admAxis');if(!e2)return;
+    e2.innerHTML='<div class="row" style="gap:6px;flex-wrap:wrap"><span class="badge '+(pv.gemini?'badge-ok':'badge-warn')+'">Gemini '+(pv.gemini?'connected':'not connected')+'</span><span class="badge '+(pv.openrouter?'badge-ok':'badge-warn')+'">OpenRouter '+(pv.openrouter?'connected':'not connected')+'</span></div><p class="tiny muted">Autonomy: <b style="color:var(--text)">'+esc(mode)+'</b> · '+(q.auto_hidden_24h||0)+' auto-hidden in 24h · '+(q.needs_owner||0)+' waiting for you · '+(st.usage&&st.usage.ai_requests||0)+'/'+(s.daily_ai_request_limit||0)+' AI requests today</p>'+((pv.gemini||pv.openrouter)?'':'<p class="tiny" style="color:var(--warn)">Add an API key in the AXIS tab to switch AXIS on.</p>');
+  }catch(e){const e2=document.getElementById('admAxis');if(e2)e2.innerHTML='<p class="tiny" style="color:var(--bad)">'+esc(e.message||'AXIS error')+'</p>'}}
+function admRender(){const box=document.getElementById('admBox');if(!box)return;
+  const tb=document.getElementById('admTabs');if(tb)tb.innerHTML=admTabsHtml();
+  const S=ADM.S,wait='<p class="tiny muted" style="margin-top:12px">Loading…</p>',t=ADM.tab;
+  if(t==='overview'){box.innerHTML=admOverview();admAxisLine();}
+  else if(t==='axis'){box.innerHTML='<div id="axisRoot"></div><div id="axisOwnerSettings" class="adm-stack"><p class="tiny muted">Loading secure settings…</p></div>';axisLoad();axisSettingsLoad();}
+  else if(t==='reports')box.innerHTML=S?(S.reports+S.appeals):wait;
+  else if(t==='safety')box.innerHTML=S?S.crisis:wait;
+  else if(t==='members')box.innerHTML=S?S.members:wait;
+  else if(t==='content')box.innerHTML=S?S.posts:wait;
+  else if(t==='log')box.innerHTML=S?S.audit:wait;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-admt]');if(!b)return;ADM.tab=b.dataset.admt;admRender()});
 async function admLoad(){
   const box=document.getElementById('admBox');if(!box)return;
   const [rp,po,us,cr,au,ap]=await Promise.all([SB.rpc('admin_list_reports'),SB.rpc('admin_list_posts',{p_only_removed:false}),SB.rpc('admin_list_users'),SB.from('crisis_alerts').select('id,excerpt,status,created_at').order('created_at',{ascending:false}).limit(15),SB.from('audit_log').select('action,created_at').order('created_at',{ascending:false}).limit(15),SB.rpc('admin_list_appeals')]);
   const L=(t,a,f,n)=>'<div class="card" style="margin-top:12px"><div class="sec-title">'+t+(a.data?' · '+(n!=null?n:a.data.length):'')+'</div>'+(a.error?'<p class="tiny" style="color:var(--bad)">'+esc(a.error.message)+'</p>':(a.data||[]).length?a.data.map(f).join(''):'<p class="tiny muted">Nothing here.</p>')+'</div>';
   const open=(rp.data||[]).filter(r=>r.status==='open');admUsers=us.data||[];
-  box.innerHTML=
-   L('Open reports',{data:open,error:rp.error},r=>'<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div class="spread"><span class="tiny"><b>'+esc(r.target_type)+'</b> · '+esc(r.reason||'')+(r.same_target>1?' · <span class="badge badge-warn">'+r.same_target+' reports</span>':'')+'</span></div>'+(r.preview?'<p class="tiny muted" style="margin:6px 0">“'+esc(r.preview)+'”</p>':'')+'<div class="row" style="gap:6px;flex-wrap:wrap">'+(r.target_type==='post'?'<button class="btn btn-danger btn-sm" data-sb="rmpost" data-v="'+r.target_id+'" data-r="'+r.id+'">Remove post</button>':'')+(r.target_type==='comment'?'<button class="btn btn-danger btn-sm" data-sb="rmcmt" data-v="'+r.target_id+'" data-r="'+r.id+'">Remove comment</button>':'')+(r.target_type==='user'?'<button class="btn btn-danger btn-sm" data-sb="susp" data-v="'+r.target_id+'" data-on="1" data-r="'+r.id+'">Suspend</button>':'')+(r.target_type==='post'||r.target_type==='comment'?'<button class="btn btn-g btn-sm" data-sb="who" data-k="'+r.target_type+'" data-v="'+r.target_id+'">Reveal author (logged)</button>':'')+'<button class="btn btn-g btn-sm" data-sb="rep" data-v="'+r.id+'" data-s="dismissed">Dismiss</button><button class="btn btn-g btn-sm" data-sb="rep" data-v="'+r.id+'" data-s="resolved">Resolve</button></div></div>',open.length)
-  +L('Appeals',{data:(ap.data||[]).filter(a=>a.status==='open'),error:ap.error},a=>'<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span class="tiny"><b>@'+esc(a.username)+'</b> · '+esc(a.user_state)+' · '+ago(new Date(a.created_at).getTime())+'</span><p class="tiny muted" style="margin:6px 0">“'+esc(a.message)+'”</p><div class="row" style="gap:6px"><button class="btn btn-p btn-sm" data-sb="apr" data-v="'+a.id+'" data-s="1">Approve &amp; restore</button><button class="btn btn-g btn-sm" data-sb="apr" data-v="'+a.id+'" data-s="0">Reject</button></div></div>')
-  +L('Crisis alerts',cr,c=>'<div class="spread" style="margin-top:8px"><span class="tiny">'+esc(c.excerpt||'')+' · '+ago(new Date(c.created_at).getTime())+'</span><button class="btn btn-g btn-sm" data-sb="cri" data-v="'+c.id+'" data-s="'+(c.status==='new'?'contacted':c.status==='contacted'?'closed':'new')+'">'+esc(c.status)+' →</button></div>')
-  +L('Recent posts',po,p=>'<div class="spread" style="margin-top:8px"><span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:68%">'+(p.removed?'<span class="badge badge-bad">removed</span> ':'')+esc((p.body||p.title||p.type).slice(0,70))+(p.report_count?' · '+p.report_count+' rpt':'')+'</span><button class="btn btn-sm '+(p.removed?'btn-g':'btn-danger')+'" data-sb="'+(p.removed?'rspost':'rmpost')+'" data-v="'+p.id+'">'+(p.removed?'Restore':'Remove')+'</button></div>')
-  +L('Members',us,u=>{const st=u.status&&u.status!=='active'?'<span class="badge '+(u.status==='banned'?'badge-bad':'badge-warn')+'">'+u.status+'</span> ':'',rs=(u.restrictions||[]).length?' · off: '+esc(u.restrictions.join(', ')):'';return '<div class="spread" style="margin-top:8px;gap:8px"><span class="tiny">@'+esc(u.username)+(u.role?' · <span class="badge badge-t">'+esc(u.role)+'</span>':'')+(u.suspended?' · <span class="badge badge-bad">suspended</span>':'')+' '+st+' · '+u.posts+' posts · '+u.reports_against+' reports'+rs+'</span><span class="row" style="gap:5px">'+((u.role!=='owner'&&u.user_id!==DB.me.id&&(!u.role||DB.me.role==='owner'))?'<button class="btn btn-g btn-sm" data-sb="mng" data-v="'+u.user_id+'">Manage</button>':'')+(u.role?'':'<button class="btn btn-sm '+(u.suspended?'btn-g':'btn-danger')+'" data-sb="susp" data-v="'+u.user_id+'" data-on="'+(u.suspended?'0':'1')+'">'+(u.suspended?'Reinstate':'Suspend')+'</button>')+'</span></div>'})
-  +L('Audit log',au,a=>'<p class="tiny muted" style="margin-top:6px">'+esc(a.action)+' · '+ago(new Date(a.created_at).getTime())+'</p>');
+  const S={};
+  S.reports=L('Open reports',{data:open,error:rp.error},r=>'<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div class="spread"><span class="tiny"><b>'+esc(r.target_type)+'</b> · '+esc(r.reason||'')+(r.same_target>1?' · <span class="badge badge-warn">'+r.same_target+' reports</span>':'')+'</span></div>'+(r.preview?'<p class="tiny muted" style="margin:6px 0">“'+esc(r.preview)+'”</p>':'')+'<div class="row" style="gap:6px;flex-wrap:wrap">'+(r.target_type==='post'?'<button class="btn btn-danger btn-sm" data-sb="rmpost" data-v="'+r.target_id+'" data-r="'+r.id+'">Remove post</button>':'')+(r.target_type==='comment'?'<button class="btn btn-danger btn-sm" data-sb="rmcmt" data-v="'+r.target_id+'" data-r="'+r.id+'">Remove comment</button>':'')+(r.target_type==='user'?'<button class="btn btn-danger btn-sm" data-sb="susp" data-v="'+r.target_id+'" data-on="1" data-r="'+r.id+'">Suspend</button>':'')+(r.target_type==='post'||r.target_type==='comment'?'<button class="btn btn-g btn-sm" data-sb="who" data-k="'+r.target_type+'" data-v="'+r.target_id+'">Reveal author (logged)</button>':'')+'<button class="btn btn-g btn-sm" data-sb="rep" data-v="'+r.id+'" data-s="dismissed">Dismiss</button><button class="btn btn-g btn-sm" data-sb="rep" data-v="'+r.id+'" data-s="resolved">Resolve</button></div></div>',open.length);
+  S.appeals=L('Appeals',{data:(ap.data||[]).filter(a=>a.status==='open'),error:ap.error},a=>'<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span class="tiny"><b>@'+esc(a.username)+'</b> · '+esc(a.user_state)+' · '+ago(new Date(a.created_at).getTime())+'</span><p class="tiny muted" style="margin:6px 0">“'+esc(a.message)+'”</p><div class="row" style="gap:6px"><button class="btn btn-p btn-sm" data-sb="apr" data-v="'+a.id+'" data-s="1">Approve &amp; restore</button><button class="btn btn-g btn-sm" data-sb="apr" data-v="'+a.id+'" data-s="0">Reject</button></div></div>');
+  S.crisis=L('Crisis alerts',cr,c=>'<div class="spread" style="margin-top:8px"><span class="tiny">'+esc(c.excerpt||'')+' · '+ago(new Date(c.created_at).getTime())+'</span><button class="btn btn-g btn-sm" data-sb="cri" data-v="'+c.id+'" data-s="'+(c.status==='new'?'contacted':c.status==='contacted'?'closed':'new')+'">'+esc(c.status)+' →</button></div>');
+  S.posts=L('Recent posts',po,p=>'<div class="spread" style="margin-top:8px"><span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:68%">'+(p.removed?'<span class="badge badge-bad">removed</span> ':'')+esc((p.body||p.title||p.type).slice(0,70))+(p.report_count?' · '+p.report_count+' rpt':'')+'</span><button class="btn btn-sm '+(p.removed?'btn-g':'btn-danger')+'" data-sb="'+(p.removed?'rspost':'rmpost')+'" data-v="'+p.id+'">'+(p.removed?'Restore':'Remove')+'</button></div>');
+  S.members=L('Members',us,u=>{const st=u.status&&u.status!=='active'?'<span class="badge '+(u.status==='banned'?'badge-bad':'badge-warn')+'">'+u.status+'</span> ':'',rs=(u.restrictions||[]).length?' · off: '+esc(u.restrictions.join(', ')):'';return '<div class="spread" style="margin-top:8px;gap:8px"><span class="tiny">@'+esc(u.username)+(u.role?' · <span class="badge badge-t">'+esc(u.role)+'</span>':'')+(u.suspended?' · <span class="badge badge-bad">suspended</span>':'')+' '+st+' · '+u.posts+' posts · '+u.reports_against+' reports'+rs+'</span><span class="row" style="gap:5px">'+((u.role!=='owner'&&u.user_id!==DB.me.id&&(!u.role||DB.me.role==='owner'))?'<button class="btn btn-g btn-sm" data-sb="mng" data-v="'+u.user_id+'">Manage</button>':'')+(u.role?'':'<button class="btn btn-sm '+(u.suspended?'btn-g':'btn-danger')+'" data-sb="susp" data-v="'+u.user_id+'" data-on="'+(u.suspended?'0':'1')+'">'+(u.suspended?'Reinstate':'Suspend')+'</button>')+'</span></div>'});
+  S.audit=L('Audit log',au,a=>'<p class="tiny muted" style="margin-top:6px">'+esc(a.action)+' · '+ago(new Date(a.created_at).getTime())+'</p>');  ADM.S=S;ADM.n={reports:open.length,appeals:(ap.data||[]).filter(a=>a.status==='open').length,crisis:(cr.data||[]).filter(c=>c.status==='new').length,members:(us.data||[]).length,posts:(po.data||[]).length};
+  if(ADM.tab!=='axis')admRender();else{const tb=document.getElementById('admTabs');if(tb)tb.innerHTML=admTabsHtml();}
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-sb]');if(!b||!DB.me)return;const k=b.dataset.sb;
@@ -2417,10 +2553,11 @@ const TITLES={get home(){return OWNER()?'Owner panel':'Moderator panel'},ann:'An
 
 function vHome(){
   const n=openReps().length;
+  if(!OWNER())setTimeout(async()=>{try{const st=await axisInvoke({action:'status'});if(!st||!st.ok||!MP.open||MP.cur.v!=='home')return;const grid=Q('#mpBody .mp-grid');if(grid&&!grid.querySelector('[data-mp=axis]'))grid.insertAdjacentHTML('beforeend','<button class="mp-tile" data-mp="axis"><b>AXIS</b><small>Private AI assistant</small></button>')}catch(_){ }},0);
   const tile=(v,t,s,b)=>'<button class="mp-tile" data-mp="go" data-v="'+v+'"><b>'+t+'</b><small>'+s+'</small>'+(b?'<i>'+b+'</i>':'')+'</button>';
   return (MP.lock.on?'<div class="mp-warn">Lockdown is ON: posting is paused for everyone but staff.</div>':'')
    +'<div class="mp-grid">'+tile('now','Now','Follows what you see')+tile('triage','Triage','Swipe through reports',n||'')+tile('reports','Reports','Open reports',n||'')+tile('crisis','Crisis','Priority alerts',MP.cri||'')
-   +tile('posts','Manage posts','Remove or restore')+tile('users','Manage members','Case files and bans')+tile('appeals','Appeals','Review requests')+tile('tools','Tools',OWNER()?'Lockdown, invites, tree':'Invitation codes')+(OWNER()?tile('ann','Announce','Alarms, warnings, news'):tile('contact','Contact owner','Message directly'))+'</div>';
+   +tile('posts','Manage posts','Remove or restore')+tile('users','Manage members','Case files and bans')+tile('appeals','Appeals','Review requests')+tile('tools','Tools',OWNER()?'Lockdown, invites, tree':'Invitation codes')+(OWNER()?tile('ann','Announce','Alarms, warnings, news'):tile('contact','Contact owner','Message directly'))+(OWNER()?'<button class="mp-tile" data-mp="axis"><b>AXIS</b><small>Private AI assistant</small></button>':'')+'</div>';
 }
 async function vNow(){
   const sel=MP.pin||MP.auto;
@@ -2541,7 +2678,7 @@ function nav(v,a){MP.stack.push(MP.cur);MP.cur={v,a};render()}
 function back(){MP.cur=MP.stack.pop()||{v:'home'};render()}
 function toggle(on){
   MP.open=on===undefined?!MP.open:on;const s=Q('#mpSheet');s.hidden=!MP.open;document.documentElement.classList.toggle('mp-open',MP.open);
-  if(MP.open){MP.cur={v:'home'};MP.stack=[];pickNow();render();loadCounts()}else{mark(null);document.documentElement.style.removeProperty('--mp-pad')}
+  if(MP.open){MP.cur={v:'home'};MP.stack=[];MP.openedAt=Date.now();pickNow();render();loadCounts()}else{mark(null);document.documentElement.style.removeProperty('--mp-pad')}
 }
 function padFix(){const s=Q('#mpSheet');if(s&&MP.open&&innerWidth<=700)document.documentElement.style.setProperty('--mp-pad',s.offsetHeight+'px');else document.documentElement.style.removeProperty('--mp-pad')}
 
@@ -2608,9 +2745,11 @@ function vContact(){
 }
 /* ----- panel clicks ----- */
 async function onBody(e){
+  if(Date.now()-(MP.openedAt||0)<400)return;
   const b=e.target.closest('[data-mp]');if(!b)return;const k=b.dataset.mp,id=b.dataset.id;
   const cur=()=>describeAsync(MP.pin||MP.auto);
   if(k==='go')return nav(b.dataset.v);
+  if(k==='axis'){toggle(false);go('axis');return;}
   if(k==='akind'){annSave();MP.ann.kind=b.dataset.k;return render()}
   if(k==='apost'){annSave();const a=MP.ann,body=a.body.trim();if(!body)return toast('Write the announcement first','bad');b.disabled=true;
     const r=await SB.rpc('post_announcement',{p_body:body.slice(0,300),p_active:true,p_kind:a.kind,p_title:a.title.trim().slice(0,60)});b.disabled=false;
@@ -2701,7 +2840,8 @@ function build(){
   try{const p=JSON.parse(store.get('mp.pos')||'null');if(p)place(p.x*innerWidth,p.y*innerHeight)}catch(e){}
   f.onpointerdown=e=>{dn=true;mv=false;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect();ox=r.left;oy=r.top;try{f.setPointerCapture(e.pointerId)}catch(_){}};
   f.onpointermove=e=>{if(!dn)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)>7)mv=true;if(mv)place(ox+dx,oy+dy)};
-  f.onpointerup=()=>{if(!dn)return;dn=false;if(mv){const r=f.getBoundingClientRect();store.set('mp.pos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}else toggle()};
+  f.onpointerup=()=>{if(!dn)return;dn=false;if(mv){const r=f.getBoundingClientRect();store.set('mp.pos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}));f.dataset.drag='1';setTimeout(()=>{delete f.dataset.drag},350)}};
+  f.onclick=e=>{e.preventDefault();if(f.dataset.drag)return;toggle()};
   addEventListener('resize',()=>{if(f.style.left)place(parseFloat(f.style.left),parseFloat(f.style.top));padFix()});
   badge();
 }
